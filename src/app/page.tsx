@@ -1,15 +1,26 @@
+"use client";
+
 import Link from "next/link";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import styles from "./home.module.css";
 import { Layers, Edit3, Download } from "lucide-react";
+import { useRef } from "react";
 
 export default function Home() {
+  const howItWorksRef = useRef<HTMLElement | null>(null);
+
+  const scrollToHowItWorks = () => {
+    howItWorksRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  };
+
   return (
     <>
       <Header />
       <main className={styles.main}>
-        {/* Hero Section */}
         <section className={styles.hero}>
           <div className={styles.heroBackground}>
             <div className={styles.gradientOrb1}></div>
@@ -21,22 +32,22 @@ export default function Home() {
             <div className={styles.heroContent}>
               <div className={styles.badge}>
                 <span className={styles.badgeDot}></span>
-                Швидко · Просто · Безкоштовно
+                Fast · Simple · Free
               </div>
 
               <h1 className={styles.heroTitle}>
-                Створи своє ідеальне
-                <span className={styles.gradient}> резюме</span> за кілька хвилин
+                Create your perfect
+                <span className={styles.gradient}> resume</span> in minutes
               </h1>
 
               <p className={styles.heroDescription}>
-                Простий інструмент для швидкого створення CV: вибір шаблону, заповнення даних і
-                експорт у PDF. Підходить як початковий варіант або для швидкої підготовки резюме.
+                A simple tool for quick CV creation: choose a template, fill in your details, and
+                export to PDF. Suitable as a starting point or for preparing a resume quickly.
               </p>
 
               <div className={styles.heroActions}>
                 <Link href="/generator" className="btn btn-primary btn-lg">
-                  <span>Почати зараз</span>
+                  <span>Get Started</span>
                   <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                     <path
                       d="M4 10h12m0 0l-4-4m4 4l-4 4"
@@ -47,33 +58,22 @@ export default function Home() {
                     />
                   </svg>
                 </Link>
-                <button className={`btn btn-secondary btn-lg ${styles.btnSecondary}`}>
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="2" />
-                    <path
-                      d="M8 10l2 2 4-4"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <span>Переглянути шаблони</span>
+                <button onClick={scrollToHowItWorks} className="btn btn-secondary btn-lg">
+                  How It Works
                 </button>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Features Section */}
         <section className={styles.features}>
           <div className="container">
             <div className={styles.sectionHeader}>
-              <span className={styles.sectionBadge}>Переваги</span>
+              <span className={styles.sectionBadge}>Benefits</span>
               <h2 className={styles.sectionTitle}>
-                Все, що потрібно для
+                Everything you need for a
                 <br />
-                акуратного резюме
+                clean and polished resume
               </h2>
             </div>
 
@@ -82,44 +82,45 @@ export default function Home() {
                 <div className={styles.featureIconWrapper}>
                   <div className={styles.featureIcon}>⚡</div>
                 </div>
-                <h3>Швидко та інтуїтивно</h3>
-                <p>Простий інтерфейс і базові підказки допомагають зібрати CV без зайвих кроків.</p>
+                <h3>Fast and intuitive</h3>
+                <p>
+                  A simple interface and basic hints help you assemble a CV without unnecessary
+                  steps.
+                </p>
               </div>
 
               <div className={styles.featureCard}>
                 <div className={styles.featureIconWrapper}>
                   <div className={styles.featureIcon}>🎨</div>
                 </div>
-                <h3>Чіткі шаблони</h3>
-                <p>
-                  Колекція зрозумілих і охайних шаблонів, які можна швидко налаштувати під себе.
-                </p>
+                <h3>Clean templates</h3>
+                <p>A collection of clear and neat templates that you can easily personalize.</p>
               </div>
 
               <div className={styles.featureCard}>
                 <div className={styles.featureIconWrapper}>
                   <div className={styles.featureIcon}>📱</div>
                 </div>
-                <h3>Працює скрізь</h3>
-                <p>Адаптивна верстка дозволяє працювати з мобільного, планшета або десктопу.</p>
+                <h3>Works everywhere</h3>
+                <p>Responsive layout lets you work from mobile, tablet, or desktop.</p>
               </div>
 
               <div className={styles.featureCard}>
                 <div className={styles.featureIconWrapper}>
                   <div className={styles.featureIcon}>📄</div>
                 </div>
-                <h3>PDF експорт</h3>
-                <p>Завантаж готове резюме у форматі PDF — швидко й без держих налаштувань.</p>
+                <h3>PDF export</h3>
+                <p>Download a ready-to-use PDF resume — fast and without complex settings.</p>
               </div>
 
               <div className={styles.featureCard}>
                 <div className={styles.featureIconWrapper}>
                   <div className={styles.featureIcon}>🔒</div>
                 </div>
-                <h3>Приватність</h3>
+                <h3>Privacy</h3>
                 <p>
-                  За замовчуванням дані залишаються в браузері. Нічого не відправляється на сервер
-                  без вашої згоди.
+                  By default, your data stays in your browser. Nothing is sent to the server without
+                  your consent.
                 </p>
               </div>
 
@@ -127,25 +128,24 @@ export default function Home() {
                 <div className={styles.featureIconWrapper}>
                   <div className={styles.featureIcon}>💎</div>
                 </div>
-                <h3>Базова версія безкоштовна</h3>
+                <h3>Free basic version</h3>
                 <p>
-                  Базовий функціонал доступний безоплатно; додаткові опції можуть бути платними в
-                  майбутньому.
+                  The essential functionality is free; additional features may become paid in the
+                  future.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* How It Works */}
-        <section className={styles.howItWorks}>
+        <section ref={howItWorksRef} className={styles.howItWorks}>
           <div className="container">
             <div className={styles.sectionHeader}>
-              <span className={styles.sectionBadge}>Як це працює</span>
+              <span className={styles.sectionBadge}>How it works</span>
               <h2 className={styles.sectionTitle}>
-                Три простих кроки до
+                Three simple steps to a
                 <br />
-                готового CV
+                complete CV
               </h2>
             </div>
 
@@ -153,10 +153,8 @@ export default function Home() {
               <div className={styles.step}>
                 <div className={styles.stepContent}>
                   <div className={styles.stepNumber}>01</div>
-                  <h3>Оберіть шаблон</h3>
-                  <p>
-                    Виберіть шаблон, який найбільше підходить вашому стилю та предметній області.
-                  </p>
+                  <h3>Choose a template</h3>
+                  <p>Pick a template that fits your style and professional field best.</p>
                 </div>
                 <div className={styles.stepVisual}>
                   <div className={styles.stepCard}>
@@ -168,10 +166,10 @@ export default function Home() {
               <div className={styles.step}>
                 <div className={styles.stepContent}>
                   <div className={styles.stepNumber}>02</div>
-                  <h3>Заповніть інформацію</h3>
+                  <h3>Fill in your information</h3>
                   <p>
-                    Додайте особисті дані, досвід, освіту та навички — усе в одному простому
-                    інтерфейсі.
+                    Add personal details, experience, education, and skills — all in a simple
+                    interface.
                   </p>
                 </div>
                 <div className={styles.stepVisual}>
@@ -184,8 +182,8 @@ export default function Home() {
               <div className={styles.step}>
                 <div className={styles.stepContent}>
                   <div className={styles.stepNumber}>03</div>
-                  <h3>Завантажте PDF</h3>
-                  <p>Отримайте PDF-версію резюме та використовуйте її для подачі на вакансії.</p>
+                  <h3>Download PDF</h3>
+                  <p>Get a PDF version of your resume and use it to apply for jobs.</p>
                 </div>
                 <div className={styles.stepVisual}>
                   <div className={styles.stepCard}>
@@ -197,7 +195,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* CTA Section */}
         <section className={styles.cta}>
           <div className="container">
             <div className={styles.ctaCard}>
@@ -206,12 +203,13 @@ export default function Home() {
                 <div className={styles.ctaOrb2}></div>
               </div>
               <div className={styles.ctaContent}>
-                <h2>Готові створити своє CV?</h2>
+                <h2>Ready to create your CV?</h2>
                 <p>
-                  Спробуйте сервіс і складіть перше резюме — без реєстрації та зайвих налаштувань.
+                  Try the service and create your first resume — no registration or extra setup
+                  required.
                 </p>
                 <Link href="/generator" className="btn btn-primary btn-lg">
-                  Почати
+                  Start
                   <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                     <path
                       d="M4 10h12m0 0l-4-4m4 4l-4 4"

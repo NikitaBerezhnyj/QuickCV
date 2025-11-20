@@ -11,10 +11,10 @@ export default function Header() {
           </Link>
           <div className={styles.navLinks}>
             <Link href="/" className={styles.navLink}>
-              Головна
+              Home
             </Link>
             <Link href="/generator" className="btn btn-primary">
-              Створити CV
+              Create a CV
             </Link>
           </div>
         </nav>
