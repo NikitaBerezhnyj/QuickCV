@@ -48,7 +48,7 @@
   - Do: a new `@react-pdf` template: compact, type-led, almost no rules or colour, maximum content per page. Register it in the selector.
   - Done when: selectable from the generator, renders on one page for a typical CV, tests pass.
   - Check: `npm run verify`
-- [ ] feat: redesign the generator page
+- [x] feat: redesign the generator page
   - Do: use `impeccable`. Split the 700-line `generator/page.tsx` into focused section components (personal info, links, skills, experience, education, languages, template picker, preview) without adding abstractions beyond that. Redesign the layout: form on one side, preview on the other (stacked on mobile), clear sections, validation hints, usable add/remove controls, accessible labels and keyboard focus, polished empty states, the one-page notice and download button integrated into the design.
   - Done when: the generator follows DESIGN.md, works on mobile and desktop, behaviour is unchanged.
   - Check: `npm run verify`
