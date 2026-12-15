@@ -4,6 +4,7 @@ import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { ICVData } from "@/types/ICVData";
 import { registerFonts } from "../fonts";
 import { ClassicDocument } from "./ClassicDocument";
+import { countPages } from "../pageCount";
 
 const data: ICVData = {
   selectedTemplate: "Classic",
@@ -41,5 +42,48 @@ describe("ClassicDocument", () => {
     expect(annotations.map(a => a.url)).toEqual(
       expect.arrayContaining(["https://github.com/ivan", "mailto:ivan@example.com"])
     );
+  });
+});
+
+describe("page count", () => {
+  const pagesOf = async (cv: ICVData) => {
+    registerFonts("public/fonts");
+    return countPages(await renderToBuffer(<ClassicDocument cvData={cv} />));
+  };
+
+  it("counts one page for a short CV", async () => {
+    expect(await pagesOf(data)).toBe(1);
+  });
+
+  it("counts several pages for a long CV and keeps entries whole", async () => {
+    const experiences = Array.from({ length: 14 }, (_, i) => ({
+      id: String(i),
+      company: `Firm-${String(i).padStart(2, "0")}`,
+      position: `Role-${String(i).padStart(2, "0")}`,
+      startMonth: "January",
+      startYear: "2020",
+      endMonth: "May",
+      endYear: "2021",
+      current: false,
+      description: "Built and maintained services. ".repeat(12)
+    }));
+    const long = { ...data, experiences };
+    expect(await pagesOf(long)).toBeGreaterThan(1);
+
+    const buffer = await renderToBuffer(<ClassicDocument cvData={long} />);
+    const pdf = await getDocument({ data: new Uint8Array(buffer) }).promise;
+    const pageTexts = await Promise.all(
+      Array.from({ length: pdf.numPages }, async (_, i) => {
+        const page = await pdf.getPage(i + 1);
+        return (await page.getTextContent()).items
+          .map(item => ("str" in item ? item.str : ""))
+          .join(" ");
+      })
+    );
+    experiences.forEach(e => {
+      const holders = pageTexts.filter(t => t.includes(e.company));
+      expect(holders).toHaveLength(1);
+      expect(holders[0]).toContain(e.position);
+    });
   });
 });
