@@ -22,6 +22,7 @@ const data: ICVData = {
   languages: [],
   links: [{ id: "1", label: "GitHub", url: "github.com/ivan" }],
   projects: [],
+  certificates: [],
   photo: null,
   showPhoto: false
 };
@@ -64,6 +65,27 @@ describe("ClassicDocument projects", () => {
     expect(text).toContain("QuickCV");
     expect(text).toContain("CV builder");
     expect((await page.getAnnotations()).map(a => a.url)).toContain("https://example.com/quickcv");
+  });
+});
+
+describe("ClassicDocument certificates", () => {
+  it("renders a certificate as selectable text with a link annotation", async () => {
+    registerFonts("public/fonts");
+    const cv: ICVData = {
+      ...data,
+      certificates: [
+        { id: "c1", name: "Cloud Developer", issuer: "Acme", year: "2025", url: "example.com/cert" }
+      ]
+    };
+    const buffer = await renderToBuffer(<ClassicDocument cvData={cv} />);
+    const page = await (await getDocument({ data: new Uint8Array(buffer) }).promise).getPage(1);
+    const text = (await page.getTextContent()).items
+      .map(item => ("str" in item ? item.str : ""))
+      .join(" ");
+
+    expect(text).toContain("Cloud Developer");
+    expect(text).toContain("Acme, 2025");
+    expect((await page.getAnnotations()).map(a => a.url)).toContain("https://example.com/cert");
   });
 });
 

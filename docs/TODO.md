@@ -106,7 +106,7 @@
 
 ## feat: certificates
 
-- [ ] feat: add certificates to CV data, form and templates
+- [x] feat: add certificates to CV data, form and templates
   - Do: new `ICertificate` (id, name, issuer, year, url) and `certificates: ICertificate[]` (default `[]`, old data still loads); `CertificatesSection` in the form with move up/down like the other lists; a Certificates section in Classic, Modern and Minimal after education (name links to the URL when set; omitted when empty; `wrap={false}` entries). Keep it compact. Tests: extractable text and link annotation in one template.
   - Done when: certificates work end to end in form, preview and all three PDFs.
   - Check: `npm run verify`

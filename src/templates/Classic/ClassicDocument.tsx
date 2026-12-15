@@ -7,6 +7,7 @@ import {
   experienceDates,
   getContacts,
   getLinks,
+  getCertificates,
   getProjects
 } from "../shared";
 
@@ -57,6 +58,7 @@ const styles = StyleSheet.create({
   entrySub: { color: MUTED, fontWeight: 600, marginTop: 1 },
   text: { marginTop: 3 },
   label: { fontWeight: 700 },
+  certName: { fontWeight: 700, color: INK, textDecoration: "none" },
   projectName: { fontWeight: 700, fontSize: 10.5, color: INK },
   skillRow: { marginBottom: 2 }
 });
@@ -64,6 +66,7 @@ const styles = StyleSheet.create({
 export const ClassicDocument = ({ cvData }: { cvData: ICVData }) => {
   const { personalInfo: p, skills, experiences, educations, languages } = cvData;
   const projects = getProjects(cvData);
+  const certificates = getCertificates(cvData);
   const contacts = [...getContacts(cvData), ...getLinks(cvData)];
 
   return (
@@ -157,6 +160,27 @@ export const ClassicDocument = ({ cvData }: { cvData: ICVData }) => {
           </View>
         )}
 
+        {certificates.length > 0 && (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle} minPresenceAhead={60}>
+              Certificates
+            </Text>
+            {certificates.map(c => (
+              <View key={c.id} style={styles.entry} wrap={false}>
+                <Text>
+                  {c.href ? (
+                    <Link src={c.href} style={styles.certName}>
+                      {c.name}
+                    </Link>
+                  ) : (
+                    <Text style={styles.certName}>{c.name}</Text>
+                  )}
+                  {c.meta ? <Text style={styles.entrySub}>, {c.meta}</Text> : ""}
+                </Text>
+              </View>
+            ))}
+          </View>
+        )}
         {(skills.hard || skills.soft) && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle} minPresenceAhead={30}>
