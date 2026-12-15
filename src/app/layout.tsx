@@ -18,7 +18,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/QuickCV/" },
-  openGraph: { title, description, url: "/QuickCV/", siteName: "QuickCV", type: "website" }
+  openGraph: { title, description, url: "/QuickCV/", siteName: "QuickCV", type: "website" },
+  twitter: { card: "summary_large_image", title, description }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
