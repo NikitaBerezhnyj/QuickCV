@@ -52,7 +52,7 @@
   - Do: use `impeccable`. Split the 700-line `generator/page.tsx` into focused section components (personal info, links, skills, experience, education, languages, template picker, preview) without adding abstractions beyond that. Redesign the layout: form on one side, preview on the other (stacked on mobile), clear sections, validation hints, usable add/remove controls, accessible labels and keyboard focus, polished empty states, the one-page notice and download button integrated into the design.
   - Done when: the generator follows DESIGN.md, works on mobile and desktop, behaviour is unchanged.
   - Check: `npm run verify`
-- [ ] feat: redesign the home page
+- [x] feat: redesign the home page
   - Do: use `impeccable`. Clear value proposition (real text PDF, private, free, no sign-up), a short how-it-works, template previews or a sample, one primary call to action to `/generator`. Professional tone, no filler claims. Update metadata (title, description, `lang`).
   - Done when: the home page follows DESIGN.md and is responsive.
   - Check: `npm run verify`
