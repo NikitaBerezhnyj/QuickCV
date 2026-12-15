@@ -71,14 +71,18 @@ export const ClassicDocument = ({ cvData }: { cvData: ICVData }) => {
 
         {p.description && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Summary</Text>
+            <Text style={styles.sectionTitle} minPresenceAhead={30}>
+              Summary
+            </Text>
             <Text>{p.description}</Text>
           </View>
         )}
 
         {experiences.length > 0 && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Experience</Text>
+            <Text style={styles.sectionTitle} minPresenceAhead={60}>
+              Experience
+            </Text>
             {experiences.map(e => (
               <View key={e.id} style={styles.entry} wrap={false}>
                 <View style={styles.entryHeader}>
@@ -97,7 +101,9 @@ export const ClassicDocument = ({ cvData }: { cvData: ICVData }) => {
 
         {educations.length > 0 && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Education</Text>
+            <Text style={styles.sectionTitle} minPresenceAhead={60}>
+              Education
+            </Text>
             {educations.map(e => (
               <View key={e.id} style={styles.entry} wrap={false}>
                 <View style={styles.entryHeader}>
@@ -116,7 +122,9 @@ export const ClassicDocument = ({ cvData }: { cvData: ICVData }) => {
 
         {(skills.hard || skills.soft) && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Skills</Text>
+            <Text style={styles.sectionTitle} minPresenceAhead={30}>
+              Skills
+            </Text>
             {skills.hard && (
               <Text>
                 <Text style={styles.label}>Technical: </Text>
@@ -134,9 +142,11 @@ export const ClassicDocument = ({ cvData }: { cvData: ICVData }) => {
 
         {languages.length > 0 && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Languages</Text>
+            <Text style={styles.sectionTitle} minPresenceAhead={30}>
+              Languages
+            </Text>
             {languages.map(l => (
-              <Text key={l.id}>
+              <Text key={l.id} wrap={false}>
                 <Text style={styles.label}>{l.name}</Text>
                 {l.level ? ` - ${l.level}` : ""}
               </Text>
