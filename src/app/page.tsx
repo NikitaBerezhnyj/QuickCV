@@ -1,227 +1,103 @@
-"use client";
-
 import Link from "next/link";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import styles from "./home.module.css";
-import { Layers, Edit3, Download } from "lucide-react";
-import { useRef } from "react";
+
+const facts = [
+  ["Real text PDF", "Text is selectable and searchable. Email, phone and links are clickable."],
+  ["Private", "Everything runs in your browser. Your data is never sent to a server."],
+  ["Free, no sign-up", "No account, no watermark, no payment step."],
+  ["Latin and Cyrillic", "Fonts are embedded in the file, so both scripts print correctly."]
+];
+
+const steps = [
+  ["Fill in the form", "Personal details, links, skills, experience, education and languages."],
+  ["Check the preview", "The preview is the same document that you download, on A4."],
+  ["Download the PDF", "Pick one of three templates and save the file."]
+];
+
+const templates = ["Classic", "Modern", "Minimal"];
 
 export default function Home() {
-  const howItWorksRef = useRef<HTMLElement | null>(null);
-
-  const scrollToHowItWorks = () => {
-    howItWorksRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  };
-
   return (
     <>
       <Header />
-      <main className={styles.main}>
+      <main>
         <section className={styles.hero}>
-          <div className={styles.heroBackground}>
-            <div className={styles.gradientOrb1}></div>
-            <div className={styles.gradientOrb2}></div>
-            <div className={styles.grid}></div>
-          </div>
-
-          <div className="container">
-            <div className={styles.heroContent}>
-              <div className={styles.badge}>
-                <span className={styles.badgeDot}></span>
-                Fast · Simple · Free
-              </div>
-
-              <h1 className={styles.heroTitle}>
-                Create your perfect
-                <span className={styles.gradient}> resume</span> in minutes
-              </h1>
-
-              <p className={styles.heroDescription}>
-                A simple tool for quick CV creation: choose a template, fill in your details, and
-                export to PDF. Suitable as a starting point or for preparing a resume quickly.
+          <div className={`container ${styles.heroGrid}`}>
+            <div className={styles.heroText}>
+              <h1 className={styles.title}>A one-page CV, as a real PDF</h1>
+              <p className={styles.lead}>
+                Fill in a form and download an A4 CV with selectable text and working links. It is
+                free, needs no sign-up, and your data stays in this browser.
               </p>
+              <Link href="/generator" className="btn btn-primary btn-lg">
+                Create a CV
+              </Link>
+            </div>
 
-              <div className={styles.heroActions}>
-                <Link href="/generator" className="btn btn-primary btn-lg">
-                  <span>Get Started</span>
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path
-                      d="M4 10h12m0 0l-4-4m4 4l-4 4"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </Link>
-                <button onClick={scrollToHowItWorks} className="btn btn-secondary btn-lg">
-                  How It Works
-                </button>
-              </div>
+            <div className={styles.sheet} role="img" aria-label="Sample CV layout">
+              <p className={styles.sheetName}>Ivan Petrenko</p>
+              <p className={styles.sheetRole}>Frontend developer</p>
+              <p className={styles.sheetMeta}>ivan@example.com · +380 50 123 45 67 · Kyiv</p>
+              <hr className={styles.sheetRule} />
+              <p className={styles.sheetHead}>Experience</p>
+              <p className={styles.sheetLine}>
+                <strong>Developer, Acme</strong> · 2021 – now
+              </p>
+              <p className={styles.sheetText}>
+                Built the checkout flow and a shared component library.
+              </p>
+              <p className={styles.sheetLine}>
+                <strong>Розробник, Приклад</strong> · 2019 – 2021
+              </p>
+              <p className={styles.sheetText}>Підтримка вебзастосунку та написання тестів.</p>
+              <p className={styles.sheetHead}>Skills</p>
+              <p className={styles.sheetText}>TypeScript, React, Node.js, PostgreSQL</p>
             </div>
           </div>
         </section>
 
-        <section className={styles.features}>
+        <section className={styles.section} aria-labelledby="facts-title">
           <div className="container">
-            <div className={styles.sectionHeader}>
-              <span className={styles.sectionBadge}>Benefits</span>
-              <h2 className={styles.sectionTitle}>
-                Everything you need for a
-                <br />
-                clean and polished resume
-              </h2>
-            </div>
-
-            <div className={styles.featuresGrid}>
-              <div className={styles.featureCard}>
-                <div className={styles.featureIconWrapper}>
-                  <div className={styles.featureIcon}>⚡</div>
-                </div>
-                <h3>Fast and intuitive</h3>
-                <p>
-                  A simple interface and basic hints help you assemble a CV without unnecessary
-                  steps.
-                </p>
-              </div>
-
-              <div className={styles.featureCard}>
-                <div className={styles.featureIconWrapper}>
-                  <div className={styles.featureIcon}>🎨</div>
-                </div>
-                <h3>Clean templates</h3>
-                <p>A collection of clear and neat templates that you can easily personalize.</p>
-              </div>
-
-              <div className={styles.featureCard}>
-                <div className={styles.featureIconWrapper}>
-                  <div className={styles.featureIcon}>📱</div>
-                </div>
-                <h3>Works everywhere</h3>
-                <p>Responsive layout lets you work from mobile, tablet, or desktop.</p>
-              </div>
-
-              <div className={styles.featureCard}>
-                <div className={styles.featureIconWrapper}>
-                  <div className={styles.featureIcon}>📄</div>
-                </div>
-                <h3>PDF export</h3>
-                <p>Download a ready-to-use PDF resume — fast and without complex settings.</p>
-              </div>
-
-              <div className={styles.featureCard}>
-                <div className={styles.featureIconWrapper}>
-                  <div className={styles.featureIcon}>🔒</div>
-                </div>
-                <h3>Privacy</h3>
-                <p>
-                  By default, your data stays in your browser. Nothing is sent to the server without
-                  your consent.
-                </p>
-              </div>
-
-              <div className={styles.featureCard}>
-                <div className={styles.featureIconWrapper}>
-                  <div className={styles.featureIcon}>💎</div>
-                </div>
-                <h3>Free basic version</h3>
-                <p>
-                  The essential functionality is free; additional features may become paid in the
-                  future.
-                </p>
-              </div>
-            </div>
+            <h2 id="facts-title" className={styles.heading}>
+              What you get
+            </h2>
+            <ul className={styles.facts}>
+              {facts.map(([name, text]) => (
+                <li key={name}>
+                  <h3 className={styles.factTitle}>{name}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <section ref={howItWorksRef} className={styles.howItWorks}>
+        <section className={styles.section} aria-labelledby="how-title">
           <div className="container">
-            <div className={styles.sectionHeader}>
-              <span className={styles.sectionBadge}>How it works</span>
-              <h2 className={styles.sectionTitle}>
-                Three simple steps to a
-                <br />
-                complete CV
-              </h2>
-            </div>
-
-            <div className={styles.steps}>
-              <div className={styles.step}>
-                <div className={styles.stepContent}>
-                  <div className={styles.stepNumber}>01</div>
-                  <h3>Choose a template</h3>
-                  <p>Pick a template that fits your style and professional field best.</p>
-                </div>
-                <div className={styles.stepVisual}>
-                  <div className={styles.stepCard}>
-                    <Layers size={48} strokeWidth={1.5} />
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.step}>
-                <div className={styles.stepContent}>
-                  <div className={styles.stepNumber}>02</div>
-                  <h3>Fill in your information</h3>
-                  <p>
-                    Add personal details, experience, education, and skills — all in a simple
-                    interface.
-                  </p>
-                </div>
-                <div className={styles.stepVisual}>
-                  <div className={styles.stepCard}>
-                    <Edit3 size={48} strokeWidth={1.5} />
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.step}>
-                <div className={styles.stepContent}>
-                  <div className={styles.stepNumber}>03</div>
-                  <h3>Download PDF</h3>
-                  <p>Get a PDF version of your resume and use it to apply for jobs.</p>
-                </div>
-                <div className={styles.stepVisual}>
-                  <div className={styles.stepCard}>
-                    <Download size={48} strokeWidth={1.5} />
-                  </div>
-                </div>
-              </div>
-            </div>
+            <h2 id="how-title" className={styles.heading}>
+              How it works
+            </h2>
+            <ol className={styles.steps}>
+              {steps.map(([name, text], i) => (
+                <li key={name}>
+                  <span className={styles.stepNumber}>{i + 1}</span>
+                  <h3 className={styles.factTitle}>{name}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+            <p className={styles.templates}>Templates: {templates.join(", ")}.</p>
           </div>
         </section>
 
-        <section className={styles.cta}>
-          <div className="container">
-            <div className={styles.ctaCard}>
-              <div className={styles.ctaBackground}>
-                <div className={styles.ctaOrb1}></div>
-                <div className={styles.ctaOrb2}></div>
-              </div>
-              <div className={styles.ctaContent}>
-                <h2>Ready to create your CV?</h2>
-                <p>
-                  Try the service and create your first resume — no registration or extra setup
-                  required.
-                </p>
-                <Link href="/generator" className="btn btn-primary btn-lg">
-                  Start
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path
-                      d="M4 10h12m0 0l-4-4m4 4l-4 4"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </Link>
-              </div>
-            </div>
+        <section className={styles.closing}>
+          <div className={`container ${styles.closingInner}`}>
+            <h2 className={styles.heading}>Start with your details</h2>
+            <Link href="/generator" className="btn btn-primary btn-lg">
+              Create a CV
+            </Link>
           </div>
         </section>
       </main>

@@ -29,34 +29,34 @@
 
 ## feat: professional redesign
 
-- [ ] docs: set up the design context with impeccable
+- [x] docs: set up the design context with impeccable
   - Do: load the `impeccable` skill and use its teach/document flow non-interactively: derive the answers from docs/SPEC.md (audience: job seekers; tone: professional, strict, useful, no decoration for its own sake; light theme, high legibility, one restrained accent; Latin and Cyrillic). Write `PRODUCT.md` and `DESIGN.md` (tokens, type scale, spacing, components) and keep them in the root or where impeccable puts them. Choose UI font(s) with Cyrillic coverage.
   - Done when: PRODUCT.md and DESIGN.md exist and describe the direction.
-- [ ] feat: redesign global styles, header and footer
+- [x] feat: redesign global styles, header and footer
   - Do: use `impeccable` and DESIGN.md: design tokens in `globals.css`, typography, focus states, header and footer, responsive down to 360px, `prefers-reduced-motion`. Update the layout font loading to cover Cyrillic if needed.
   - Done when: header, footer and base styles follow DESIGN.md at desktop and mobile widths.
   - Check: `npm run verify`
-- [ ] feat: redesign the Classic template
+- [x] feat: redesign the Classic template
   - Do: fully rework the Classic PDF template with `impeccable`: strict, single-column, ATS-friendly, great typographic hierarchy, fits one page for a typical CV. Keep the same data and the test passing.
   - Done when: a typical CV looks professional on one A4 page and text/links still extract.
   - Check: `npm run verify`
-- [ ] feat: add the Modern template
+- [x] feat: add the Modern template
   - Do: a new `@react-pdf` template: two-column layout with a sidebar (contacts, links, skills, languages, photo) and a main column (summary, experience, education). Professional and restrained, not colourful. Register it in the selector, share section components with Classic where it removes real duplication.
   - Done when: selectable from the generator, renders on one page for a typical CV, tests pass.
   - Check: `npm run verify`
-- [ ] feat: add the Minimal template
+- [x] feat: add the Minimal template
   - Do: a new `@react-pdf` template: compact, type-led, almost no rules or colour, maximum content per page. Register it in the selector.
   - Done when: selectable from the generator, renders on one page for a typical CV, tests pass.
   - Check: `npm run verify`
-- [ ] feat: redesign the generator page
+- [x] feat: redesign the generator page
   - Do: use `impeccable`. Split the 700-line `generator/page.tsx` into focused section components (personal info, links, skills, experience, education, languages, template picker, preview) without adding abstractions beyond that. Redesign the layout: form on one side, preview on the other (stacked on mobile), clear sections, validation hints, usable add/remove controls, accessible labels and keyboard focus, polished empty states, the one-page notice and download button integrated into the design.
   - Done when: the generator follows DESIGN.md, works on mobile and desktop, behaviour is unchanged.
   - Check: `npm run verify`
-- [ ] feat: redesign the home page
+- [x] feat: redesign the home page
   - Do: use `impeccable`. Clear value proposition (real text PDF, private, free, no sign-up), a short how-it-works, template previews or a sample, one primary call to action to `/generator`. Professional tone, no filler claims. Update metadata (title, description, `lang`).
   - Done when: the home page follows DESIGN.md and is responsive.
   - Check: `npm run verify`
-- [ ] chore: final design polish and README
+- [x] chore: final design polish and README
   - Do: run the `impeccable` audit/polish on all pages, fix contrast, focus, spacing and responsive problems; remove dead CSS and unused files (`public/*.svg` from create-next-app, unused dependencies such as `lucide-react` icons not used); write a real `README.md` (what it is, features, stack, getting started, scripts, deployment, links to the community files) and run `npm run format`.
   - Done when: README is complete and no placeholder content remains.
   - Check: `npm run verify`
