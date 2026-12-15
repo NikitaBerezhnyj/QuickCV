@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import icon from "@/app/icon.svg";
 import styles from "./Header.module.css";
 
 export default function Header() {
@@ -12,6 +14,7 @@ export default function Header() {
       <div className="container">
         <nav className={styles.nav} aria-label="Main">
           <Link href="/" className={styles.logo}>
+            <Image src={icon} alt="" priority width={28} height={28} className={styles.logoIcon} />
             QuickCV
           </Link>
           <div className={styles.navLinks}>

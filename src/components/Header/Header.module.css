@@ -24,6 +24,11 @@
   min-height: 44px;
 }
 
+.logoIcon {
+  margin-right: var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
 .logo:hover {
   color: var(--ink);
 }
