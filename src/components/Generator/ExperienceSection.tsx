@@ -1,7 +1,8 @@
 import { IExperience } from "@/types/IExperience";
 import { isYear, YEAR_ERROR } from "./validation";
-import { EmptyState, Field, RemoveButton, Section } from "./Section";
+import { EmptyState, Field, EntryActions, Section } from "./Section";
 import { SectionProps } from "./types";
+import { moveItem } from "@/lib/moveItem";
 import styles from "./Generator.module.css";
 
 const MONTHS = [
@@ -40,6 +41,8 @@ export default function ExperienceSection({ cvData, setCVData }: SectionProps) {
     }));
   const remove = (id: string) =>
     setCVData(prev => ({ ...prev, experiences: prev.experiences.filter(e => e.id !== id) }));
+  const move = (index: number, delta: number) =>
+    setCVData(prev => ({ ...prev, experiences: moveItem(prev.experiences, index, delta) }));
   const update = (id: string, field: keyof IExperience, value: string | boolean) =>
     setCVData(prev => ({
       ...prev,
@@ -57,7 +60,13 @@ export default function ExperienceSection({ cvData, setCVData }: SectionProps) {
         <div key={exp.id} className={styles.card}>
           <div className={styles.cardHeader}>
             <h3 className={styles.cardTitle}>{exp.company.trim() || `Experience ${i + 1}`}</h3>
-            <RemoveButton label={`Remove experience ${i + 1}`} onClick={() => remove(exp.id)} />
+            <EntryActions
+              noun="experience"
+              index={i}
+              count={cvData.experiences.length}
+              onMove={d => move(i, d)}
+              onRemove={() => remove(exp.id)}
+            />
           </div>
           <div className={styles.formGrid}>
             <Field label="Company">

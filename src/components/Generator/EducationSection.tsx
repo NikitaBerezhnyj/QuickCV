@@ -1,7 +1,8 @@
 import { IEducation } from "@/types/IEducation";
 import { isYear, YEAR_ERROR } from "./validation";
-import { EmptyState, Field, RemoveButton, Section } from "./Section";
+import { EmptyState, Field, EntryActions, Section } from "./Section";
 import { SectionProps } from "./types";
+import { moveItem } from "@/lib/moveItem";
 import styles from "./Generator.module.css";
 
 const DEGREE_LEVELS = [
@@ -30,6 +31,8 @@ export default function EducationSection({ cvData, setCVData }: SectionProps) {
     }));
   const remove = (id: string) =>
     setCVData(prev => ({ ...prev, educations: prev.educations.filter(e => e.id !== id) }));
+  const move = (index: number, delta: number) =>
+    setCVData(prev => ({ ...prev, educations: moveItem(prev.educations, index, delta) }));
   const update = (id: string, field: keyof IEducation, value: string) =>
     setCVData(prev => ({
       ...prev,
@@ -42,7 +45,13 @@ export default function EducationSection({ cvData, setCVData }: SectionProps) {
         <div key={edu.id} className={styles.card}>
           <div className={styles.cardHeader}>
             <h3 className={styles.cardTitle}>{edu.school.trim() || `Education ${i + 1}`}</h3>
-            <RemoveButton label={`Remove education ${i + 1}`} onClick={() => remove(edu.id)} />
+            <EntryActions
+              noun="education"
+              index={i}
+              count={cvData.educations.length}
+              onMove={d => move(i, d)}
+              onRemove={() => remove(edu.id)}
+            />
           </div>
           <div className={styles.formGrid}>
             <Field label="Institution">

@@ -81,7 +81,7 @@
 
 ## feat: reorder form entries
 
-- [ ] feat: move entries up and down in the form lists
+- [x] feat: move entries up and down in the form lists
   - Do: the user must be able to change the order of entries without deleting them: experiences, educations, languages and links. Add "Move up" / "Move down" buttons with accessible names (e.g. "Move language 2 up") to each entry in the existing Generator section components; disable up on the first and down on the last. One small shared move helper (e.g. `moveItem(list, index, delta)`) with a unit test; no drag-and-drop library. The PDF follows the form order in all templates. Keep the design consistent with DESIGN.md (icons from lucide-react, same button style as remove).
   - Done when: reordering works for all four lists, survives reload (localStorage) and shows in the preview and the PDF.
   - Check: `npm run verify`

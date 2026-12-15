@@ -1,5 +1,5 @@
 import { ReactNode, useId } from "react";
-import { AlertCircle, Plus, Trash2 } from "lucide-react";
+import { AlertCircle, ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import styles from "./Generator.module.css";
 
 export function Section({
@@ -41,12 +41,50 @@ export function EmptyState({ children }: { children: ReactNode }) {
   return <p className={styles.emptyState}>{children}</p>;
 }
 
-export function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
+export function EntryActions({
+  noun,
+  index,
+  count,
+  onMove,
+  onRemove
+}: {
+  noun: string;
+  index: number;
+  count: number;
+  onMove: (delta: number) => void;
+  onRemove: () => void;
+}) {
+  const n = index + 1;
   return (
-    <button type="button" className={styles.removeBtn} onClick={onClick} aria-label={label}>
-      <Trash2 size={18} aria-hidden="true" />
-      <span className={styles.removeText}>Remove</span>
-    </button>
+    <div className={styles.entryActions}>
+      <button
+        type="button"
+        className={styles.iconBtn}
+        onClick={() => onMove(-1)}
+        disabled={index === 0}
+        aria-label={`Move ${noun} ${n} up`}
+      >
+        <ArrowUp size={18} aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        className={styles.iconBtn}
+        onClick={() => onMove(1)}
+        disabled={index === count - 1}
+        aria-label={`Move ${noun} ${n} down`}
+      >
+        <ArrowDown size={18} aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        className={styles.removeBtn}
+        onClick={onRemove}
+        aria-label={`Remove ${noun} ${n}`}
+      >
+        <Trash2 size={18} aria-hidden="true" />
+        <span className={styles.removeText}>Remove</span>
+      </button>
+    </div>
   );
 }
 
