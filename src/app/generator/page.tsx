@@ -5,6 +5,7 @@ import { pdf } from "@react-pdf/renderer";
 import { Plus, Trash2, Download } from "lucide-react";
 import { ClassicDocument } from "@/templates/Classic/ClassicDocument";
 import { registerFonts } from "@/templates/fonts";
+import { countPages } from "@/templates/pageCount";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import styles from "./generator.module.css";
@@ -209,6 +210,7 @@ export default function GeneratorPage() {
   };
 
   const [previewUrl, setPreviewUrl] = useState("");
+  const [pageCount, setPageCount] = useState(1);
 
   useEffect(() => {
     let url = "";
@@ -217,6 +219,9 @@ export default function GeneratorPage() {
       registerFonts();
       const blob = await pdf(<ClassicDocument cvData={cvData} />).toBlob();
       if (cancelled) return;
+      const pages = countPages(new Uint8Array(await blob.arrayBuffer()));
+      if (cancelled) return;
+      setPageCount(pages);
       url = URL.createObjectURL(blob);
       setPreviewUrl(url);
     }, 300);
@@ -747,6 +752,11 @@ export default function GeneratorPage() {
                 </div>
 
                 <iframe className={styles.cvDocument} src={previewUrl} title="CV preview" />
+                {pageCount > 1 && (
+                  <p className={styles.pageNotice}>
+                    Recruiters recommend keeping a CV to one page.
+                  </p>
+                )}
               </div>
             </div>
           </div>

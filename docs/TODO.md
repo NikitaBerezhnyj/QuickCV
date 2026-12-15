@@ -18,7 +18,7 @@
   - Add one vitest test file next to the template: generate a PDF buffer from sample data containing Cyrillic and a link, then assert the extractable text contains the name and the buffer contains a `/Link` (or `/URI`) annotation. Remove `--passWithNoTests` from the test script.
   - Done when: the downloaded PDF has selectable text and clickable links; Cyrillic renders; the test passes.
   - Check: `npm run verify`
-- [ ] feat: one-page notice and logical page breaks
+- [x] feat: one-page notice and logical page breaks
   - Do: determine the page count of the rendered document (from the generated PDF or react-pdf's render callback) and show a notice under the preview when it is more than 1: "Recruiters recommend keeping a CV to one page." (advice only, download still works). In the template, mark experience, education and language entries `wrap={false}` and keep section headings with their first entry (`minPresenceAhead`), so breaks are logical. Put the page-count logic where it can be unit tested and add a test with a long dataset (more than one page) and a short one (one page).
   - Done when: a short CV shows no notice; a long CV shows it and breaks between entries, never inside one.
   - Check: `npm run verify`
