@@ -92,7 +92,7 @@
   - Do: new `IProject` (id, name, description, url) in `src/types/`, `projects: IProject[]` in `ICVData` with default `[]` (old saved data without it must still load). New `ProjectsSection` in `src/components/Generator/` built like the other list sections, including the move up/down buttons and the shared move helper, URL validation hint like links, empty-state guidance. Follow DESIGN.md.
   - Done when: projects can be added, edited, removed, reordered and survive a reload.
   - Check: `npm run verify`
-- [ ] feat: render projects in all three templates
+- [x] feat: render projects in all three templates
   - Do: add a Projects section to Classic, Modern and Minimal, after experience: name (a `Link` to the URL when set, URL normalised to `https://` if needed) and description; empty section is omitted; entries use `wrap={false}` and the heading stays with its first entry; no layout overflow or overlap (the layout tests added for Modern/Minimal must keep passing). Extend a template test: the project name is extractable and has a link annotation.
   - Done when: projects appear in the preview and PDF of every template and the name is clickable.
   - Check: `npm run verify`

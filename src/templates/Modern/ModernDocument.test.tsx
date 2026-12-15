@@ -96,3 +96,24 @@ describe("ModernDocument", () => {
     }
   });
 });
+
+describe("ModernDocument projects", () => {
+  it("renders a project name as selectable text with a link annotation", async () => {
+    registerFonts("public/fonts");
+    const cv: ICVData = {
+      ...data,
+      projects: [
+        { id: "p1", name: "QuickCV", description: "CV builder", url: "example.com/quickcv" }
+      ]
+    };
+    const buffer = await renderToBuffer(<ModernDocument cvData={cv} />);
+    const page = await (await getDocument({ data: new Uint8Array(buffer) }).promise).getPage(1);
+    const text = (await page.getTextContent()).items
+      .map(item => ("str" in item ? item.str : ""))
+      .join(" ");
+
+    expect(text).toContain("QuickCV");
+    expect(text).toContain("CV builder");
+    expect((await page.getAnnotations()).map(a => a.url)).toContain("https://example.com/quickcv");
+  });
+});

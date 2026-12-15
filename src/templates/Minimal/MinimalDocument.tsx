@@ -7,7 +7,8 @@ import {
   educationTitle,
   experienceDates,
   getContacts,
-  getLinks
+  getLinks,
+  getProjects
 } from "../shared";
 
 const INK = "#1a1a1a";
@@ -43,6 +44,7 @@ const styles = StyleSheet.create({
   entryHead: { flexDirection: "row", justifyContent: "space-between" },
   entryTitle: { fontWeight: 700, flex: 1, minWidth: 0 },
   entryDate: { color: MUTED, fontSize: 8.5, marginLeft: 8, flexShrink: 0 },
+  projectName: { fontWeight: 700, color: INK, textDecoration: "none" },
   entrySub: { color: MUTED },
   text: { marginTop: 2 },
   bold: { fontWeight: 700 }
@@ -76,6 +78,7 @@ const Section = ({
 
 export const MinimalDocument = ({ cvData }: { cvData: ICVData }) => {
   const { personalInfo: p, skills, experiences, educations, languages } = cvData;
+  const projects = getProjects(cvData);
   const contactLine = [...getContacts(cvData), ...getLinks(cvData)];
 
   return (
@@ -114,6 +117,23 @@ export const MinimalDocument = ({ cvData }: { cvData: ICVData }) => {
                   <Text style={styles.entryDate}>{experienceDates(e)}</Text>
                 </View>
                 {e.description && <Text style={styles.text}>{e.description}</Text>}
+              </View>
+            ))}
+          </Section>
+        )}
+
+        {projects.length > 0 && (
+          <Section title="Projects" ahead={60}>
+            {projects.map(pr => (
+              <View key={pr.id} style={styles.entry} wrap={false}>
+                {pr.href ? (
+                  <Link src={pr.href} style={styles.projectName}>
+                    {pr.name}
+                  </Link>
+                ) : (
+                  <Text style={styles.projectName}>{pr.name}</Text>
+                )}
+                {pr.description && <Text style={styles.text}>{pr.description}</Text>}
               </View>
             ))}
           </Section>
