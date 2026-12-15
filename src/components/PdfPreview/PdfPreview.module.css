@@ -17,5 +17,5 @@
   width: 100%;
   height: auto;
   background: #ffffff;
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--shadow-sheet);
 }

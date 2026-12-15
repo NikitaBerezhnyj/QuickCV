@@ -9,7 +9,7 @@ const plex = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "QuickCV",
+  title: "QuickCV: free CV builder with real text PDF export",
   description: "Build a one-page CV in your browser and download it as a real text PDF."
 };
 

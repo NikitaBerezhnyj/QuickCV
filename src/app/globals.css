@@ -64,20 +64,6 @@
   --transition-base: 160ms ease-out;
 
   --z-sticky: 100;
-
-  /* Legacy names used by page-level styles until their redesign tasks */
-  --color-bg: var(--paper);
-  --color-surface: var(--surface);
-  --color-text: var(--ink);
-  --color-text-secondary: var(--ink-muted);
-  --color-text-muted: var(--ink-muted);
-  --color-primary: var(--accent);
-  --color-border: var(--rule);
-  --gradient-primary: var(--accent);
-  --gradient-subtle: var(--accent-wash);
-  --shadow-lg: var(--shadow-sheet);
-  --shadow-xl: var(--shadow-sheet);
-  --shadow-sm: none;
 }
 
 *,
