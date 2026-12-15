@@ -11,7 +11,7 @@ A fast, private CV builder for people applying for jobs. The user fills in a for
 - Reordering: experiences, educations, languages, links, projects (and certificates) can be moved up and down in the form; the PDF follows that order.
 - Templates: Classic, Modern, Minimal. All three are fully redesigned, professional and strict, and render through the same data.
 - Preview: the exact PDF document shown on the page without the browser PDF viewer chrome (toolbar, side panel), so it feels like part of the app. If an iframe cannot be cleaned up enough, render pages with pdf.js instead.
-- Download: A4 PDF, file name from the user's name (`Ivan_Petrenko_CV.pdf`, fallback `CV.pdf`). Text is selectable; email is `mailto:`, phone is `tel:`, links are real URLs (add `https://` if missing).
+- Download: A4 PDF, file name from the user's name (`John_Smith_CV.pdf`, fallback `CV.pdf`). Text is selectable; email is `mailto:`, phone is `tel:`, links are real URLs (add `https://` if missing).
 - One-page fit: if the CV exceeds one page, show a notice such as "Recruiters recommend keeping a CV to one page." It is advice only; the PDF is still produced. When it spills over, page breaks are logical: an experience, education or language entry is never split, a section heading is never left alone at the bottom.
 - Cyrillic and Latin both render correctly (embedded fonts, no CDN requests).
 - Home page explaining the product and leading to the generator.

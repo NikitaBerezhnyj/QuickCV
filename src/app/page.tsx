@@ -33,7 +33,7 @@ const steps = [
   ],
   [
     "Download the PDF",
-    "Save the A4 file. Your name becomes the file name, for example Ivan_Petrenko_CV.pdf."
+    "Save the A4 file. Your name becomes the file name, for example John_Smith_CV.pdf."
   ]
 ];
 
@@ -119,9 +119,11 @@ export default function Home() {
             </div>
 
             <div className={styles.sheet} role="img" aria-label="Sample CV layout">
-              <p className={styles.sheetName}>Ivan Petrenko</p>
+              <p className={styles.sheetName}>John Smith</p>
               <p className={styles.sheetRole}>Frontend developer</p>
-              <p className={styles.sheetMeta}>ivan@example.com · +380 50 123 45 67 · Kyiv</p>
+              <p className={styles.sheetMeta}>
+                john.smith@example.com · +1 (555) 123-4567 · New York, USA
+              </p>
               <hr className={styles.sheetRule} />
               <p className={styles.sheetHead}>Experience</p>
               <p className={styles.sheetLine}>
@@ -131,9 +133,9 @@ export default function Home() {
                 Built the checkout flow and a shared component library.
               </p>
               <p className={styles.sheetLine}>
-                <strong>Розробник, Приклад</strong> · 2019 – 2021
+                <strong>Software Engineer, Globex</strong> · 2019 – 2021
               </p>
-              <p className={styles.sheetText}>Підтримка вебзастосунку та написання тестів.</p>
+              <p className={styles.sheetText}>Maintained a web application and wrote its tests.</p>
               <p className={styles.sheetHead}>Skills</p>
               <p className={styles.sheetText}>TypeScript, React, Node.js, PostgreSQL</p>
             </div>
