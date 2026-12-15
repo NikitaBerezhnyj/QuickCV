@@ -7,6 +7,8 @@ A fast, private CV builder for people applying for jobs. The user fills in a for
 ## Features
 
 - Form (saved to `localStorage`, restored on reload): personal info (name, position, email, phone, location, summary), links (label + URL, add/remove), hard and soft skills, work experiences (with "current"), educations, languages with level, optional photo with a show/hide toggle. Old saved data without `links` must still load.
+- Projects: the user's own projects (name, description, optional URL). The project name is the clickable link when a URL is set. Certificates (name, issuer, year, optional URL) are a separate, optional block that the user may drop.
+- Reordering: experiences, educations, languages, links, projects (and certificates) can be moved up and down in the form; the PDF follows that order.
 - Templates: Classic, Modern, Minimal. All three are fully redesigned, professional and strict, and render through the same data.
 - Preview: the exact PDF document shown on the page without the browser PDF viewer chrome (toolbar, side panel), so it feels like part of the app. If an iframe cannot be cleaned up enough, render pages with pdf.js instead.
 - Download: A4 PDF, file name from the user's name (`Ivan_Petrenko_CV.pdf`, fallback `CV.pdf`). Text is selectable; email is `mailto:`, phone is `tel:`, links are real URLs (add `https://` if missing).
@@ -18,7 +20,7 @@ A fast, private CV builder for people applying for jobs. The user fills in a for
 ## Out of scope
 
 - Backend, accounts, cloud sync, JSON import/export, analytics.
-- Projects, certificates and custom sections; template customisation (accent colour, font size); Letter format; UI translation (UI stays English).
+- Custom sections; template customisation (accent colour, font size); Letter format; UI translation (UI stays English).
 - Server-side PDF generation.
 
 ## Technical decisions

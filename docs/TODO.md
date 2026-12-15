@@ -85,3 +85,28 @@
   - Do: the user must be able to change the order of entries without deleting them: experiences, educations, languages and links. Add "Move up" / "Move down" buttons with accessible names (e.g. "Move language 2 up") to each entry in the existing Generator section components; disable up on the first and down on the last. One small shared move helper (e.g. `moveItem(list, index, delta)`) with a unit test; no drag-and-drop library. The PDF follows the form order in all templates. Keep the design consistent with DESIGN.md (icons from lucide-react, same button style as remove).
   - Done when: reordering works for all four lists, survives reload (localStorage) and shows in the preview and the PDF.
   - Check: `npm run verify`
+
+## feat: projects
+
+- [ ] feat: add projects to CV data and the form
+  - Do: new `IProject` (id, name, description, url) in `src/types/`, `projects: IProject[]` in `ICVData` with default `[]` (old saved data without it must still load). New `ProjectsSection` in `src/components/Generator/` built like the other list sections, including the move up/down buttons and the shared move helper, URL validation hint like links, empty-state guidance. Follow DESIGN.md.
+  - Done when: projects can be added, edited, removed, reordered and survive a reload.
+  - Check: `npm run verify`
+- [ ] feat: render projects in all three templates
+  - Do: add a Projects section to Classic, Modern and Minimal, after experience: name (a `Link` to the URL when set, URL normalised to `https://` if needed) and description; empty section is omitted; entries use `wrap={false}` and the heading stays with its first entry; no layout overflow or overlap (the layout tests added for Modern/Minimal must keep passing). Extend a template test: the project name is extractable and has a link annotation.
+  - Done when: projects appear in the preview and PDF of every template and the name is clickable.
+  - Check: `npm run verify`
+
+## feat: home page section rhythm
+
+- [ ] feat: give every home page section its own space
+  - Do: on the home page only the hero has breathing room; the other blocks are glued together. Rework the vertical rhythm with `impeccable` and DESIGN.md tokens: each section gets its own generous, consistent vertical padding, a clear visual separation (surface change, rule or spacing, not decoration), aligned container widths, and a deliberate hierarchy between sections. Start the app, look at the page at 1440px and 390px wide (screenshot with a headless browser or the `run` skill) before and after, and fix what looks cramped. Keep content and behaviour.
+  - Done when: every section reads as its own block with comfortable space at desktop and mobile widths.
+  - Check: `npm run verify`
+
+## feat: certificates
+
+- [ ] feat: add certificates to CV data, form and templates
+  - Do: new `ICertificate` (id, name, issuer, year, url) and `certificates: ICertificate[]` (default `[]`, old data still loads); `CertificatesSection` in the form with move up/down like the other lists; a Certificates section in Classic, Modern and Minimal after education (name links to the URL when set; omitted when empty; `wrap={false}` entries). Keep it compact. Tests: extractable text and link annotation in one template.
+  - Done when: certificates work end to end in form, preview and all three PDFs.
+  - Check: `npm run verify`
