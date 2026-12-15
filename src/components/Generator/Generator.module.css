@@ -127,13 +127,6 @@
   cursor: not-allowed;
 }
 
-.fileInput {
-  font-family: inherit;
-  font-size: var(--fs-sm);
-  color: var(--ink-muted);
-  min-height: 44px;
-}
-
 .helpText,
 .error {
   display: flex;
@@ -448,4 +441,122 @@
   .previewHeader {
     flex-direction: column;
   }
+}
+
+.photoPicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 1px dashed var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink-faint);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.avatar:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.avatar:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatarBadge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  border: 2px solid var(--surface);
+  display: grid;
+  place-items: center;
+}
+
+.photoInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.photoTitle {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.photoActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.cropDialog {
+  margin: auto;
+  width: min(440px, calc(100vw - 32px));
+  padding: var(--space-6);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.cropDialog::backdrop {
+  background: rgba(22, 24, 29, 0.5);
+}
+
+.cropTitle {
+  font-size: var(--fs-lg);
+  margin-bottom: var(--space-4);
+}
+
+.cropArea {
+  position: relative;
+  height: 300px;
+  background: var(--ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.zoomRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  font-size: var(--fs-sm);
+}
+
+.zoomRow input {
+  flex: 1;
+  accent-color: var(--accent);
+}
+
+.cropActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
 }

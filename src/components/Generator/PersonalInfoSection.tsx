@@ -1,5 +1,6 @@
 import { isEmail } from "./validation";
 import { Field, Section } from "./Section";
+import PhotoPicker from "./PhotoPicker";
 import { SectionProps } from "./types";
 import styles from "./Generator.module.css";
 
@@ -7,16 +8,6 @@ export default function PersonalInfoSection({ cvData, setCVData }: SectionProps)
   const info = cvData.personalInfo;
   const set = (key: keyof typeof info, value: string) =>
     setCVData(prev => ({ ...prev, personalInfo: { ...prev.personalInfo, [key]: value } }));
-
-  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      setCVData(prev => ({ ...prev, photo: reader.result as string }));
-    };
-    reader.readAsDataURL(file);
-  };
 
   return (
     <Section title="Personal information">
@@ -107,25 +98,7 @@ export default function PersonalInfoSection({ cvData, setCVData }: SectionProps)
             />
           )}
         </Field>
-        <Field label="Photo" hint="Optional. Stays in this browser." className={styles.fullWidth}>
-          {p => (
-            <input
-              {...p}
-              type="file"
-              accept="image/*"
-              className={styles.fileInput}
-              onChange={handlePhotoChange}
-            />
-          )}
-        </Field>
-        <label className={`${styles.checkbox} ${styles.fullWidth}`}>
-          <input
-            type="checkbox"
-            checked={cvData.showPhoto}
-            onChange={e => setCVData(prev => ({ ...prev, showPhoto: e.target.checked }))}
-          />
-          <span>Show photo in CV</span>
-        </label>
+        <PhotoPicker cvData={cvData} setCVData={setCVData} />
       </div>
     </Section>
   );
