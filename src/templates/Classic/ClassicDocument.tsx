@@ -130,14 +130,16 @@ export const ClassicDocument = ({ cvData }: { cvData: ICVData }) => {
             </Text>
             {projects.map(pr => (
               <View key={pr.id} style={styles.entry} wrap={false}>
-                {pr.href ? (
-                  <Link src={pr.href} style={styles.projectName}>
-                    {pr.name}
-                  </Link>
-                ) : (
-                  <Text style={styles.projectName}>{pr.name}</Text>
-                )}
-                {pr.description && <Text style={styles.text}>{pr.description}</Text>}
+                <Text>
+                  {pr.href ? (
+                    <Link src={pr.href} style={styles.projectName}>
+                      {pr.name}
+                    </Link>
+                  ) : (
+                    <Text style={styles.projectName}>{pr.name}</Text>
+                  )}
+                  {pr.description ? ` \u2013 ${pr.description}` : ""}
+                </Text>
               </View>
             ))}
           </View>
