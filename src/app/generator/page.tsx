@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { TEMPLATE_NAMES } from "@/templates";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
@@ -43,26 +43,33 @@ const DEFAULT_CV_DATA: ICVData = {
   showPhoto: true
 };
 
-export default function GeneratorPage() {
-  const [cvData, setCVData] = useState<ICVData>(() => {
-    if (typeof window === "undefined") return DEFAULT_CV_DATA;
-
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      try {
-        const parsed: Partial<ICVData> = JSON.parse(saved);
-        return {
-          ...DEFAULT_CV_DATA,
-          ...parsed,
-          personalInfo: { ...DEFAULT_CV_DATA.personalInfo, ...parsed.personalInfo },
-          skills: { ...DEFAULT_CV_DATA.skills, ...parsed.skills }
-        };
-      } catch {
-        return DEFAULT_CV_DATA;
-      }
-    }
+function loadSavedData(): ICVData {
+  if (typeof window === "undefined") return DEFAULT_CV_DATA;
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (!saved) return DEFAULT_CV_DATA;
+  try {
+    const parsed: Partial<ICVData> = JSON.parse(saved);
+    return {
+      ...DEFAULT_CV_DATA,
+      ...parsed,
+      personalInfo: { ...DEFAULT_CV_DATA.personalInfo, ...parsed.personalInfo },
+      skills: { ...DEFAULT_CV_DATA.skills, ...parsed.skills }
+    };
+  } catch {
     return DEFAULT_CV_DATA;
-  });
+  }
+}
+
+const subscribeNothing = () => () => {};
+
+export default function GeneratorPage() {
+  const [cvData, setCVData] = useState<ICVData>(loadSavedData);
+  // false on the server and during hydration, so saved data never reaches the first render
+  const hydrated = useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false
+  );
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cvData));
@@ -85,20 +92,22 @@ export default function GeneratorPage() {
             </a>
           </div>
 
-          <div className={styles.content}>
-            <div className={styles.form}>
-              <TemplatePicker {...sectionProps} />
-              <PersonalInfoSection {...sectionProps} />
-              <LinksSection {...sectionProps} />
-              <ProjectsSection {...sectionProps} />
-              <SkillsSection {...sectionProps} />
-              <ExperienceSection {...sectionProps} />
-              <EducationSection {...sectionProps} />
-              <CertificatesSection {...sectionProps} />
-              <LanguagesSection {...sectionProps} />
+          {hydrated && (
+            <div className={styles.content}>
+              <div className={styles.form}>
+                <TemplatePicker {...sectionProps} />
+                <PersonalInfoSection {...sectionProps} />
+                <LinksSection {...sectionProps} />
+                <ProjectsSection {...sectionProps} />
+                <SkillsSection {...sectionProps} />
+                <ExperienceSection {...sectionProps} />
+                <EducationSection {...sectionProps} />
+                <CertificatesSection {...sectionProps} />
+                <LanguagesSection {...sectionProps} />
+              </div>
+              <Preview cvData={cvData} />
             </div>
-            <Preview cvData={cvData} />
-          </div>
+          )}
         </div>
       </main>
       <Footer />
