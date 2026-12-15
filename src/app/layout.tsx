@@ -8,9 +8,17 @@ const plex = IBM_Plex_Sans({
   variable: "--font-plex"
 });
 
+const SITE_URL = "https://nikitaberezhnyj.github.io";
+const title = "QuickCV: free CV builder with real text PDF export";
+const description =
+  "Build a one-page CV in your browser and download it as a real text PDF with selectable text and clickable links. Free, no sign-up, Latin and Cyrillic.";
+
 export const metadata: Metadata = {
-  title: "QuickCV: free CV builder with real text PDF export",
-  description: "Build a one-page CV in your browser and download it as a real text PDF."
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  alternates: { canonical: "/QuickCV/" },
+  openGraph: { title, description, url: "/QuickCV/", siteName: "QuickCV", type: "website" }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
