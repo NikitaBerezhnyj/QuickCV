@@ -30,12 +30,19 @@ const styles = StyleSheet.create({
   contacts: { flexDirection: "row", flexWrap: "wrap", marginTop: 6 },
   contact: { color: INK, textDecoration: "none", marginRight: 10 },
   row: { flexDirection: "row", marginTop: 10 },
-  label: { width: 78, fontSize: 8, fontWeight: 700, color: MUTED, textTransform: "uppercase" },
-  content: { flexGrow: 1, flexShrink: 1 },
+  label: {
+    width: 78,
+    flexShrink: 0,
+    fontSize: 8,
+    fontWeight: 700,
+    color: MUTED,
+    textTransform: "uppercase"
+  },
+  content: { flex: 1, minWidth: 0 },
   entry: { marginBottom: 6 },
   entryHead: { flexDirection: "row", justifyContent: "space-between" },
-  entryTitle: { fontWeight: 700, flexShrink: 1 },
-  entryDate: { color: MUTED, fontSize: 8.5, marginLeft: 8 },
+  entryTitle: { fontWeight: 700, flex: 1, minWidth: 0 },
+  entryDate: { color: MUTED, fontSize: 8.5, marginLeft: 8, flexShrink: 0 },
   entrySub: { color: MUTED },
   text: { marginTop: 2 },
   bold: { fontWeight: 700 }
