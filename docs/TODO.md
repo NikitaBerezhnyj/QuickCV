@@ -44,7 +44,7 @@
   - Do: a new `@react-pdf` template: two-column layout with a sidebar (contacts, links, skills, languages, photo) and a main column (summary, experience, education). Professional and restrained, not colourful. Register it in the selector, share section components with Classic where it removes real duplication.
   - Done when: selectable from the generator, renders on one page for a typical CV, tests pass.
   - Check: `npm run verify`
-- [ ] feat: add the Minimal template
+- [x] feat: add the Minimal template
   - Do: a new `@react-pdf` template: compact, type-led, almost no rules or colour, maximum content per page. Register it in the selector.
   - Done when: selectable from the generator, renders on one page for a typical CV, tests pass.
   - Check: `npm run verify`
