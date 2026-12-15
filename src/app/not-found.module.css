@@ -1,0 +1,26 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  padding-top: var(--space-24);
+  padding-bottom: var(--space-24);
+}
+
+.title {
+  font-size: var(--fs-5xl);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  max-width: 52ch;
+  font-size: var(--fs-lg);
+  color: var(--ink-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
