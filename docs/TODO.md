@@ -29,7 +29,7 @@
 
 ## feat: professional redesign
 
-- [ ] docs: set up the design context with impeccable
+- [x] docs: set up the design context with impeccable
   - Do: load the `impeccable` skill and use its teach/document flow non-interactively: derive the answers from docs/SPEC.md (audience: job seekers; tone: professional, strict, useful, no decoration for its own sake; light theme, high legibility, one restrained accent; Latin and Cyrillic). Write `PRODUCT.md` and `DESIGN.md` (tokens, type scale, spacing, components) and keep them in the root or where impeccable puts them. Choose UI font(s) with Cyrillic coverage.
   - Done when: PRODUCT.md and DESIGN.md exist and describe the direction.
 - [ ] feat: redesign global styles, header and footer

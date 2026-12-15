@@ -7,3 +7,4 @@ Facts for later sessions that the code does not show.
 - Work in progress before the plan was committed as `chore: save work in progress` (templates and types were uncommitted).
 - PDF fonts are loaded from `${NEXT_PUBLIC_BASE_PATH}/fonts`; when basePath `/QuickCV` is enabled, set NEXT_PUBLIC_BASE_PATH to it in next.config (env) or the fonts 404 on Pages.
 - Preview renders pages with pdfjs-dist onto canvases (PdfPreview); canvases only, no text/link layer. No blob URLs are created for the preview; only the download makes one and revokes it.
+- Design context: PRODUCT.md and DESIGN.md (root) were written without an interview (no one could answer). UI font is IBM Plex Sans (latin + cyrillic subsets via next/font/google); `layout.tsx` still loads Montserrat latin-only and `lang="uk"` until the global-styles task. `.impeccable/design.json` sidecar was not written (no components implemented yet); re-run `impeccable document` after the redesign.
