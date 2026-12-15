@@ -9,7 +9,7 @@
 
 ## feat: text-based PDF
 
-- [ ] feat: add links to CV data and the form
+- [x] feat: add links to CV data and the form
   - Do: add `links: ILink[]` (id, label, url) to `ICVData` with a new `src/types/ILink.ts`; add an add/remove list to the generator form in the style of languages; when loading from `localStorage`, merge saved data over defaults so old data without `links` works. Keep the existing form markup; the visual redesign comes later.
   - Done when: links can be added, edited, removed and survive a reload; old saved data does not crash.
   - Check: `npm run verify`
