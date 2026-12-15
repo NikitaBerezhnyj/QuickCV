@@ -47,6 +47,7 @@ const data: ICVData = {
   ],
   languages: [{ id: "l1", name: "English", level: "B2" }],
   projects: [],
+  certificates: [],
   links: Array.from({ length: 4 }, (_, i) => ({
     id: String(i),
     label: `Profile ${i}`,
