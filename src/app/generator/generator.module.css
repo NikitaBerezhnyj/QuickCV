@@ -3,7 +3,6 @@
   min-height: 100vh;
 }
 
-/* Header */
 .header {
   display: flex;
   justify-content: space-between;
@@ -26,7 +25,6 @@
   margin: 0;
 }
 
-/* Content Layout */
 .content {
   display: grid;
   grid-template-columns: 1fr 600px;
@@ -34,7 +32,6 @@
   align-items: start;
 }
 
-/* Form Panel */
 .formPanel {
   display: flex;
   flex-direction: column;
@@ -67,7 +64,6 @@
   margin-bottom: 0;
 }
 
-/* Template Grid */
 .templateGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -99,7 +95,6 @@
   color: var(--color-text);
 }
 
-/* Form Elements */
 .formGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -199,7 +194,6 @@
   gap: var(--space-2);
 }
 
-/* Cards */
 .card {
   padding: var(--space-5);
   background: var(--color-bg);
@@ -254,14 +248,12 @@
   margin: 0;
 }
 
-/* Skills */
 .skillsSection {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
 }
 
-/* Languages */
 .languageCard {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
@@ -278,7 +270,6 @@
   margin-bottom: 0;
 }
 
-/* Preview Panel */
 .previewPanel {
   position: relative;
 }
@@ -312,10 +303,8 @@
   color: var(--color-primary);
 }
 
-/* CV Document - Professional Resume Style */
 .cvDocument {
   background: #ffffff;
-  padding: var(--space-12);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-xl);
   max-height: calc(100vh - 120px);
@@ -325,7 +314,6 @@
   color: #333333;
 }
 
-/* CV Header */
 .cvHeader {
   display: flex;
   justify-content: space-between;
@@ -394,7 +382,6 @@
   color: #a3a3a3;
 }
 
-/* CV Sections */
 .cvSection {
   margin-bottom: var(--space-8);
 }
@@ -421,7 +408,6 @@
   margin: 0;
 }
 
-/* CV Items (Experience & Education) */
 .cvItem {
   margin-bottom: var(--space-6);
 }
@@ -467,7 +453,6 @@
   white-space: pre-line;
 }
 
-/* Skills */
 .cvSkillGroup {
   font-size: 14px;
   line-height: 1.8;
@@ -484,7 +469,6 @@
   font-weight: 600;
 }
 
-/* Languages */
 .cvLanguages {
   display: flex;
   flex-wrap: wrap;
@@ -502,34 +486,6 @@
   color: #a3a3a3;
 }
 
-/* Template Variations */
-.cvDocument.modern {
-  background: linear-gradient(to bottom, #ffffff 0%, #fafafa 100%);
-}
-
-.cvDocument.modern .cvHeader {
-  border-bottom-color: #6366f1;
-}
-
-.cvDocument.modern .cvSectionTitle {
-  color: #6366f1;
-  border-bottom-color: #6366f1;
-}
-
-.cvDocument.minimal .cvHeader {
-  border-bottom: none;
-  padding-bottom: var(--space-4);
-}
-
-.cvDocument.minimal .cvSectionTitle {
-  border-bottom: none;
-  font-size: 14px;
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-/* Responsive */
 @media (max-width: 1200px) {
   .content {
     grid-template-columns: 1fr;

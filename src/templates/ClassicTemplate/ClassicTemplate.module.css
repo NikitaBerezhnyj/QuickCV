@@ -1,0 +1,147 @@
+.container {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    min-height: 100%;
+    background: #fff;
+    font-family: Georgia, serif;
+}
+
+/* Left Sidebar */
+.sidebar {
+    background: #2c3e50;
+    color: #ecf0f1;
+    padding: 32px 24px;
+}
+
+.profileImage {
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ecf0f1;
+    margin-bottom: 24px;
+}
+
+.profilePlaceholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #34495e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    border: 4px solid #ecf0f1;
+}
+
+.section {
+    margin-bottom: 32px;
+}
+
+.sectionTitle {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contactItem,
+.skillItem,
+.languageItem {
+    font-size: 11px;
+    margin-bottom: 8px;
+    word-break: break-word;
+}
+
+.skillItem strong,
+.languageItem strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.skillItem {
+    line-height: 1.6;
+}
+
+.languageItem {
+    margin-bottom: 6px;
+}
+
+/* Right Content */
+.content {
+    padding: 48px 40px;
+}
+
+.name {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: #2c3e50;
+}
+
+.position {
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0 0 24px 0;
+    color: #7f8c8d;
+}
+
+.description {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 32px;
+    border-left: 3px solid #2c3e50;
+    padding-left: 16px;
+}
+
+/* Experience & Education */
+.sectionLarge {
+    margin-bottom: 32px;
+}
+
+.sectionLargeTitle {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #2c3e50;
+    padding-bottom: 8px;
+}
+
+.entry {
+    margin-bottom: 20px;
+}
+
+.entryHeader {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.entryTitle {
+    font-size: 15px;
+    color: #2c3e50;
+}
+
+.entryDate {
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.entryCompany,
+.entrySchool {
+    font-size: 13px;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 6px;
+}
+
+.entryDescription {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #666;
+    margin: 0;
+    white-space: pre-line;
+}

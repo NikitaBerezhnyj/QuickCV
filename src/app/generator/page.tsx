@@ -3,58 +3,17 @@
 import { useState, useEffect } from "react";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
-import { UserCircle, Plus, Trash2, Download } from "lucide-react";
+import { Plus, Trash2, Download } from "lucide-react";
+import { ClassicTemplate } from "@/templates/ClassicTemplate/ClassicTemplate";
+import { ModernTemplate } from "@/templates/ModernTemplate/ModernTemplate";
+import { MinimalTemplate } from "@/templates/MinimalTemplate/MinimalTemplate";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import styles from "./generator.module.css";
-
-interface Education {
-  id: string;
-  school: string;
-  degree: string;
-  field: string;
-  startYear: string;
-  endYear: string;
-}
-
-interface Language {
-  id: string;
-  name: string;
-  level: string;
-}
-
-interface Experience {
-  id: string;
-  company: string;
-  position: string;
-  startMonth: string;
-  startYear: string;
-  endMonth: string;
-  endYear: string;
-  current: boolean;
-  description: string;
-}
-
-interface CVData {
-  selectedTemplate: string;
-  personalInfo: {
-    name: string;
-    position: string;
-    email: string;
-    phone: string;
-    location: string;
-    description: string;
-  };
-  skills: {
-    hard: string;
-    soft: string;
-  };
-  experiences: Experience[];
-  educations: Education[];
-  languages: Language[];
-  photo: string | null;
-  showPhoto: boolean;
-}
+import { ICVData } from "@/types/ICVData";
+import { IEducation } from "@/types/IEducation";
+import { IExperience } from "@/types/IExperience";
+import { ILanguage } from "@/types/ILanguage";
 
 const TEMPLATES = ["Classic", "Modern", "Minimal"];
 const DEGREE_LEVELS = [
@@ -82,7 +41,7 @@ const MONTHS = [
 
 const STORAGE_KEY = "cv_builder_data";
 
-const DEFAULT_CV_DATA: CVData = {
+const DEFAULT_CV_DATA: ICVData = {
   selectedTemplate: TEMPLATES[0],
   personalInfo: {
     name: "",
@@ -104,7 +63,7 @@ const DEFAULT_CV_DATA: CVData = {
 };
 
 export default function GeneratorPage() {
-  const [cvData, setCVData] = useState<CVData>(() => {
+  const [cvData, setCVData] = useState<ICVData>(() => {
     if (typeof window === "undefined") return DEFAULT_CV_DATA;
 
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -156,7 +115,7 @@ export default function GeneratorPage() {
     }));
   };
 
-  const updateEducation = (id: string, field: keyof Education, value: string) => {
+  const updateEducation = (id: string, field: keyof IEducation, value: string) => {
     setCVData(prev => ({
       ...prev,
       educations: prev.educations.map(e => (e.id === id ? { ...e, [field]: value } : e))
@@ -190,7 +149,7 @@ export default function GeneratorPage() {
     }));
   };
 
-  const updateExperience = (id: string, field: keyof Experience, value: string | boolean) => {
+  const updateExperience = (id: string, field: keyof IExperience, value: string | boolean) => {
     setCVData(prev => ({
       ...prev,
       experiences: prev.experiences.map(e => (e.id === id ? { ...e, [field]: value } : e))
@@ -218,7 +177,7 @@ export default function GeneratorPage() {
     }));
   };
 
-  const updateLanguage = (id: string, field: keyof Language, value: string) => {
+  const updateLanguage = (id: string, field: keyof ILanguage, value: string) => {
     setCVData(prev => ({
       ...prev,
       languages: prev.languages.map(l => (l.id === id ? { ...l, [field]: value } : l))
@@ -283,6 +242,19 @@ export default function GeneratorPage() {
     pdf.save(`${cvData.personalInfo.name || "CV"}.pdf`);
   };
 
+  const renderTemplate = () => {
+    switch (cvData.selectedTemplate) {
+      case "Classic":
+        return <ClassicTemplate cvData={cvData} />;
+      case "Modern":
+        return <ModernTemplate cvData={cvData} />;
+      case "Minimal":
+        return <MinimalTemplate cvData={cvData} />;
+      default:
+        return <ClassicTemplate cvData={cvData} />;
+    }
+  };
+
   return (
     <>
       <Header />
@@ -300,9 +272,7 @@ export default function GeneratorPage() {
           </div>
 
           <div className={styles.content}>
-            {/* Form Panel */}
             <div className={styles.formPanel}>
-              {/* Template Selection */}
               <section className={styles.section}>
                 <h2 className={styles.sectionTitle}>Template</h2>
                 <div className={styles.templateGrid}>
@@ -320,7 +290,6 @@ export default function GeneratorPage() {
                 </div>
               </section>
 
-              {/* Personal Info */}
               <section className={styles.section}>
                 <h2 className={styles.sectionTitle}>Personal Information</h2>
                 <div className={styles.formGrid}>
@@ -446,7 +415,6 @@ export default function GeneratorPage() {
                 </div>
               </section>
 
-              {/* Experience */}
               <section className={styles.section}>
                 <div className={styles.sectionHeader}>
                   <h2 className={styles.sectionTitle}>Work Experience</h2>
@@ -567,7 +535,6 @@ export default function GeneratorPage() {
                 )}
               </section>
 
-              {/* Education */}
               <section className={styles.section}>
                 <div className={styles.sectionHeader}>
                   <h2 className={styles.sectionTitle}>Education</h2>
@@ -656,7 +623,6 @@ export default function GeneratorPage() {
                 )}
               </section>
 
-              {/* Skills */}
               <section className={styles.section}>
                 <h2 className={styles.sectionTitle}>Skills</h2>
 
@@ -697,7 +663,6 @@ export default function GeneratorPage() {
                 </div>
               </section>
 
-              {/* Languages */}
               <section className={styles.section}>
                 <div className={styles.sectionHeader}>
                   <h2 className={styles.sectionTitle}>Languages</h2>
@@ -745,7 +710,6 @@ export default function GeneratorPage() {
               </section>
             </div>
 
-            {/* Preview Panel - Real CV */}
             <div className={styles.previewPanel}>
               <div className={styles.previewSticky}>
                 <div className={styles.previewHeader}>
@@ -756,115 +720,7 @@ export default function GeneratorPage() {
                 <div
                   className={`${styles.cvDocument} ${styles[cvData.selectedTemplate.toLowerCase()]}`}
                 >
-                  {/* Header Section */}
-                  <div className={styles.cvHeader}>
-                    <div className={styles.cvHeaderContent}>
-                      <h1 className={styles.cvName}>{cvData.personalInfo.name || "Your Name"}</h1>
-                      <h2 className={styles.cvTitle}>
-                        {cvData.personalInfo.position || "Your Job Title"}
-                      </h2>
-                      <div className={styles.cvContact}>
-                        {cvData.personalInfo.email && <span>{cvData.personalInfo.email}</span>}
-                        {cvData.personalInfo.phone && <span>{cvData.personalInfo.phone}</span>}
-                        {cvData.personalInfo.location && (
-                          <span>{cvData.personalInfo.location}</span>
-                        )}
-                      </div>
-                    </div>
-                    {cvData.showPhoto && cvData.photo && (
-                      <img src={cvData.photo} alt="Profile" className={styles.cvPhoto} />
-                    )}
-                    {cvData.showPhoto && !cvData.photo && (
-                      <div className={styles.cvPhotoPlaceholder}>
-                        <UserCircle size={80} />
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Summary */}
-                  {cvData.personalInfo.description && (
-                    <div className={styles.cvSection}>
-                      <h3 className={styles.cvSectionTitle}>Professional Summary</h3>
-                      <p className={styles.cvText}>{cvData.personalInfo.description}</p>
-                    </div>
-                  )}
-
-                  {/* Experience */}
-                  {cvData.experiences.length > 0 && (
-                    <div className={styles.cvSection}>
-                      <h3 className={styles.cvSectionTitle}>Work Experience</h3>
-                      {cvData.experiences.map(exp => (
-                        <div key={exp.id} className={styles.cvItem}>
-                          <div className={styles.cvItemHeader}>
-                            <div>
-                              <h4 className={styles.cvItemTitle}>{exp.position}</h4>
-                              <p className={styles.cvItemSubtitle}>{exp.company}</p>
-                            </div>
-                            <span className={styles.cvItemDate}>
-                              {exp.startMonth} {exp.startYear} -{" "}
-                              {exp.current ? "Present" : `${exp.endMonth} ${exp.endYear}`}
-                            </span>
-                          </div>
-                          {exp.description && (
-                            <p className={styles.cvItemDescription}>{exp.description}</p>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Education */}
-                  {cvData.educations.length > 0 && (
-                    <div className={styles.cvSection}>
-                      <h3 className={styles.cvSectionTitle}>Education</h3>
-                      {cvData.educations.map(edu => (
-                        <div key={edu.id} className={styles.cvItem}>
-                          <div className={styles.cvItemHeader}>
-                            <div>
-                              <h4 className={styles.cvItemTitle}>
-                                {edu.degree} in {edu.field}
-                              </h4>
-                              <p className={styles.cvItemSubtitle}>{edu.school}</p>
-                            </div>
-                            <span className={styles.cvItemDate}>
-                              {edu.startYear} - {edu.endYear}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Skills */}
-                  {(cvData.skills.hard || cvData.skills.soft) && (
-                    <div className={styles.cvSection}>
-                      <h3 className={styles.cvSectionTitle}>Skills</h3>
-                      {cvData.skills.hard && (
-                        <div className={styles.cvSkillGroup}>
-                          <strong>Technical:</strong> {cvData.skills.hard}
-                        </div>
-                      )}
-                      {cvData.skills.soft && (
-                        <div className={styles.cvSkillGroup}>
-                          <strong>Soft Skills:</strong> {cvData.skills.soft}
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Languages */}
-                  {cvData.languages.length > 0 && (
-                    <div className={styles.cvSection}>
-                      <h3 className={styles.cvSectionTitle}>Languages</h3>
-                      <div className={styles.cvLanguages}>
-                        {cvData.languages.map(lang => (
-                          <span key={lang.id} className={styles.cvLanguageItem}>
-                            {lang.name} ({lang.level})
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  {renderTemplate()}
                 </div>
               </div>
             </div>
