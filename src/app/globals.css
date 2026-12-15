@@ -73,6 +73,12 @@ body {
   font-size: var(--fs-base);
   min-height: 100vh;
   overflow-wrap: break-word;
+  display: flex;
+  flex-direction: column;
+}
+
+body > main {
+  flex: 1;
 }
 
 h1,
