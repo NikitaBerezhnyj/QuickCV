@@ -21,6 +21,7 @@ const data: ICVData = {
   educations: [],
   languages: [],
   links: [{ id: "1", label: "GitHub", url: "github.com/ivan" }],
+  projects: [],
   photo: null,
   showPhoto: false
 };

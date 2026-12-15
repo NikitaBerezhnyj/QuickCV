@@ -7,6 +7,7 @@ import Footer from "@/components/Footer/Footer";
 import TemplatePicker from "@/components/Generator/TemplatePicker";
 import PersonalInfoSection from "@/components/Generator/PersonalInfoSection";
 import LinksSection from "@/components/Generator/LinksSection";
+import ProjectsSection from "@/components/Generator/ProjectsSection";
 import SkillsSection from "@/components/Generator/SkillsSection";
 import ExperienceSection from "@/components/Generator/ExperienceSection";
 import EducationSection from "@/components/Generator/EducationSection";
@@ -35,6 +36,7 @@ const DEFAULT_CV_DATA: ICVData = {
   educations: [],
   languages: [],
   links: [],
+  projects: [],
   photo: null,
   showPhoto: true
 };
@@ -86,6 +88,7 @@ export default function GeneratorPage() {
               <TemplatePicker {...sectionProps} />
               <PersonalInfoSection {...sectionProps} />
               <LinksSection {...sectionProps} />
+              <ProjectsSection {...sectionProps} />
               <SkillsSection {...sectionProps} />
               <ExperienceSection {...sectionProps} />
               <EducationSection {...sectionProps} />

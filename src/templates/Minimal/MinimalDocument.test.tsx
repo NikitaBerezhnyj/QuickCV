@@ -40,6 +40,7 @@ const data: ICVData = {
   ],
   languages: [{ id: "l1", name: "English", level: "B2" }],
   links: [{ id: "1", label: "GitHub", url: "github.com/ivan" }],
+  projects: [],
   photo: null,
   showPhoto: false
 };

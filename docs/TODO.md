@@ -88,7 +88,7 @@
 
 ## feat: projects
 
-- [ ] feat: add projects to CV data and the form
+- [x] feat: add projects to CV data and the form
   - Do: new `IProject` (id, name, description, url) in `src/types/`, `projects: IProject[]` in `ICVData` with default `[]` (old saved data without it must still load). New `ProjectsSection` in `src/components/Generator/` built like the other list sections, including the move up/down buttons and the shared move helper, URL validation hint like links, empty-state guidance. Follow DESIGN.md.
   - Done when: projects can be added, edited, removed, reordered and survive a reload.
   - Check: `npm run verify`
