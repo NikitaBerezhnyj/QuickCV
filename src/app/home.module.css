@@ -80,17 +80,8 @@
   color: var(--ink-muted) !important;
 }
 
-.section,
-.closing {
-  display: flex;
-  align-items: center;
-  min-height: 100dvh;
+.section {
   padding: var(--space-24) 0;
-}
-
-.section > div,
-.closing > div {
-  width: 100%;
 }
 
 .sectionRaised {
@@ -124,6 +115,7 @@
 }
 
 .factTitle {
+  font-weight: var(--fw-semibold);
   font-size: var(--fs-lg);
   line-height: 1.35;
   margin-bottom: var(--space-2);
@@ -142,21 +134,72 @@
   font-weight: var(--fw-semibold);
 }
 
-.closing {
-  border-top: 1px solid var(--rule);
-}
-
-.closingInner {
+.intro {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-8);
+  gap: var(--space-4);
+  color: var(--ink-muted);
+}
+
+.intro p {
+  max-width: 60ch;
+}
+
+.intro .heading {
+  color: var(--ink);
+}
+
+.faq details {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.faq summary {
+  cursor: pointer;
+  padding: var(--space-4) 0;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-lg);
+  line-height: 1.35;
+}
+
+.faq summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.faq details p {
+  max-width: 68ch;
+  padding-bottom: var(--space-5);
+  color: var(--ink-muted);
 }
 
 .templateList {
   display: grid;
   gap: var(--space-10) var(--space-8);
   list-style: none;
+  margin-top: var(--space-10);
+}
+
+.steps {
+  margin-top: var(--space-10);
+}
+
+.closing {
+  padding: var(--space-16) 0;
+  background: var(--accent-wash);
+  border-top: 1px solid var(--rule);
+}
+
+.closingInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
 }
 
 .thumb {
@@ -271,6 +314,12 @@
     grid-template-columns: 1fr 2.4fr;
     gap: var(--space-16);
   }
+
+  .sectionLayout .intro {
+    position: sticky;
+    top: calc(var(--space-24) + var(--space-4));
+    align-self: start;
+  }
 }
 
 @media (max-width: 480px) {
@@ -278,9 +327,13 @@
     padding: var(--space-10) 0;
   }
 
-  .section,
-  .closing {
+  .section {
     padding: var(--space-16) 0;
+  }
+
+  .closingInner {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .sheet {
