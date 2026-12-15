@@ -62,7 +62,7 @@ export default function Home() {
           className={`${styles.section} ${styles.sectionRaised}`}
           aria-labelledby="facts-title"
         >
-          <div className="container">
+          <div className={`container ${styles.sectionLayout}`}>
             <h2 id="facts-title" className={styles.heading}>
               What you get
             </h2>
@@ -78,27 +78,29 @@ export default function Home() {
         </section>
 
         <section className={styles.section} aria-labelledby="how-title">
-          <div className="container">
+          <div className={`container ${styles.sectionLayout}`}>
             <h2 id="how-title" className={styles.heading}>
               How it works
             </h2>
-            <ol className={styles.steps}>
-              {steps.map(([name, text], i) => (
-                <li key={name}>
-                  <span className={styles.stepNumber}>{i + 1}</span>
-                  <h3 className={styles.factTitle}>{name}</h3>
-                  <p>{text}</p>
-                </li>
-              ))}
-            </ol>
-            <p className={styles.templates}>Templates: {templates.join(", ")}.</p>
+            <div>
+              <ol className={styles.steps}>
+                {steps.map(([name, text], i) => (
+                  <li key={name}>
+                    <span className={styles.stepNumber}>{i + 1}</span>
+                    <h3 className={styles.factTitle}>{name}</h3>
+                    <p>{text}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className={styles.templates}>Templates: {templates.join(", ")}.</p>
+            </div>
           </div>
         </section>
 
         <section className={styles.closing}>
           <div className={`container ${styles.closingInner}`}>
             <h2 className={styles.heading}>Start with your details</h2>
-            <Link href="/generator" className="btn btn-primary btn-lg">
+            <Link href="/generator" className={`btn btn-lg ${styles.closingButton}`}>
               Create a CV
             </Link>
           </div>

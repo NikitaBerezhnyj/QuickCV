@@ -57,6 +57,7 @@ spacing:
   lg: "24px"
   xl: "40px"
   2xl: "64px"
+  3xl: "96px"
 components:
   button-primary:
     backgroundColor: "{colors.accent}"

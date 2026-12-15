@@ -35,6 +35,7 @@
   --space-8: 32px;
   --space-10: 40px;
   --space-16: 64px;
+  --space-24: 96px;
 
   --max-width: 1120px;
   --container-padding: var(--space-6);
