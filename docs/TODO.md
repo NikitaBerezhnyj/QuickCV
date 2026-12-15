@@ -70,11 +70,11 @@
 
 ## fix: PDF layout bugs in Modern and Minimal
 
-- [ ] fix: Modern sidebar overlaps the header text
+- [x] fix: Modern sidebar overlaps the header text
   - Do: in the Modern template the grey sidebar block overlaps the name/position text in the main column. Find the cause in `src/templates/Modern/ModernDocument.tsx` (absolute positioning, fixed height or width/padding mismatch) and fix it so columns never overlap, also with long names, a photo and a long link list. Add a regression test that renders the document with a long-name dataset and uses the PDF text positions (e.g. via pdfjs `getTextContent`, or whatever the existing tests use) to assert that no main-column text starts inside the sidebar's horizontal range.
   - Done when: sidebar and main text never overlap in the rendered PDF and the test proves it.
   - Check: `npm run verify`
-- [ ] fix: Minimal text runs past the right page edge
+- [x] fix: Minimal text runs past the right page edge
   - Do: in the Minimal template text goes beyond the right edge of the page. Find the cause in `src/templates/Minimal/MinimalDocument.tsx` (missing `flexShrink`/`minWidth: 0`/`flex: 1` on rows, fixed widths, long unbroken URLs or emails) and fix it so all text wraps inside the page margins. Add a regression test with long descriptions and long URLs/emails that asserts every text item's right edge is within page width minus the margin. Also run the same assertion on Classic and Modern.
   - Done when: no text leaves the page margins in any of the three templates.
   - Check: `npm run verify`

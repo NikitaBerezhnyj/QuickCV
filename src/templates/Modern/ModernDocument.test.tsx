@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToBuffer } from "@react-pdf/renderer";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
+import type { TextItem } from "pdfjs-dist/types/src/display/api";
 import { ICVData } from "@/types/ICVData";
 import { registerFonts } from "../fonts";
 import { countPages } from "../pageCount";
@@ -62,5 +63,35 @@ describe("ModernDocument", () => {
     expect(annotations.map(a => a.url)).toEqual(
       expect.arrayContaining(["https://github.com/ivan", "mailto:ivan@example.com"])
     );
+  });
+
+  it("keeps main column text out of the sidebar with long names and link lists", async () => {
+    registerFonts("public/fonts");
+    const longData: ICVData = {
+      ...data,
+      personalInfo: {
+        ...data.personalInfo,
+        name: "Олександр-Максиміліан Всеволодович Петренко-Кучеренко-Шевченківський",
+        position: "Senior Principal Software Engineering Manager and Architect"
+      },
+      links: Array.from({ length: 12 }, (_, i) => ({
+        id: String(i),
+        label: `Profile number ${i} with a long label`,
+        url: `example.com/${"very-long-path-segment-".repeat(4)}${i}`
+      }))
+    };
+    const buffer = await renderToBuffer(<ModernDocument cvData={longData} />);
+    const pdf = await getDocument({ data: new Uint8Array(buffer) }).promise;
+
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const items = (await (await pdf.getPage(n)).getTextContent()).items.filter(
+        (item): item is TextItem => "str" in item && item.str.trim() !== ""
+      );
+      const main = items.filter(i => i.str.includes("Петренко") || i.str.includes("Firm"));
+      expect(main.length).toBeGreaterThan(0);
+      for (const item of main) expect(item.transform[4]).toBeGreaterThanOrEqual(186);
+      const sidebar = items.filter(i => i.str.includes("Profile number"));
+      for (const item of sidebar) expect(item.transform[4] + item.width).toBeLessThanOrEqual(186);
+    }
   });
 });
