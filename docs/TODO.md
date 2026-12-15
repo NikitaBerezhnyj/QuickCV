@@ -63,7 +63,7 @@
 
 ## chore: GitHub Pages deployment
 
-- [ ] chore: static export and GitHub Pages workflow
+- [x] chore: static export and GitHub Pages workflow
   - Do: in `next.config.ts` set `output: "export"`, `basePath: "/QuickCV"`, `assetPrefix` if needed, `images.unoptimized: true`; make sure fonts and assets (including `public/fonts`) resolve under the base path (use `process.env.NEXT_PUBLIC_BASE_PATH` or Next's base path helper). Add `.github/workflows/deploy.yml`: trigger on push to `main`; job `check` runs `npm ci`, lint, typecheck, test, build (Node LTS, npm cache); job `deploy` needs `check`, builds the export and publishes with `actions/configure-pages`, `actions/upload-pages-artifact` and `actions/deploy-pages` (permissions `pages: write`, `id-token: write`, `contents: read`; `github-pages` environment; concurrency group). Mention in README that Pages must be set to "GitHub Actions" source.
   - Done when: `npm run build` produces `out/` with an `index.html` and `generator/index.html`, and the workflow is valid YAML.
   - Check: `npm run verify`

@@ -43,7 +43,7 @@ Open <http://localhost:3000>.
 
 ## Deployment
 
-The site is a static export hosted on GitHub Pages under `/QuickCV`. Pushes to `main` are meant to run the checks and deploy.
+The site is a static export hosted on GitHub Pages under `/QuickCV`. Pushes to `main` run the checks and deploy via `.github/workflows/deploy.yml`. In the repository settings, set Pages → Source to "GitHub Actions".
 
 ## Project docs
 
