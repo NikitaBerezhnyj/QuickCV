@@ -58,7 +58,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.section} aria-labelledby="facts-title">
+        <section
+          className={`${styles.section} ${styles.sectionRaised}`}
+          aria-labelledby="facts-title"
+        >
           <div className="container">
             <h2 id="facts-title" className={styles.heading}>
               What you get
