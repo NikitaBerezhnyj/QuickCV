@@ -1,21 +1,22 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import jsPDF from "jspdf";
-import html2canvas from "html2canvas";
+import { pdf } from "@react-pdf/renderer";
 import { Plus, Trash2, Download } from "lucide-react";
-import { ClassicTemplate } from "@/templates/ClassicTemplate/ClassicTemplate";
-import { ModernTemplate } from "@/templates/ModernTemplate/ModernTemplate";
-import { MinimalTemplate } from "@/templates/MinimalTemplate/MinimalTemplate";
+import { ClassicDocument } from "@/templates/Classic/ClassicDocument";
+import { registerFonts } from "@/templates/fonts";
+import { countPages } from "@/templates/pageCount";
 import Header from "@/components/Header/Header";
+import PdfPreview from "@/components/PdfPreview/PdfPreview";
 import Footer from "@/components/Footer/Footer";
 import styles from "./generator.module.css";
 import { ICVData } from "@/types/ICVData";
 import { IEducation } from "@/types/IEducation";
 import { IExperience } from "@/types/IExperience";
 import { ILanguage } from "@/types/ILanguage";
+import { ILink } from "@/types/ILink";
 
-const TEMPLATES = ["Classic", "Modern", "Minimal"];
+const TEMPLATES = ["Classic"];
 const DEGREE_LEVELS = [
   "Associate Degree",
   "Bachelor's Degree",
@@ -58,6 +59,7 @@ const DEFAULT_CV_DATA: ICVData = {
   experiences: [],
   educations: [],
   languages: [],
+  links: [],
   photo: null,
   showPhoto: true
 };
@@ -69,7 +71,13 @@ export default function GeneratorPage() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed: Partial<ICVData> = JSON.parse(saved);
+        return {
+          ...DEFAULT_CV_DATA,
+          ...parsed,
+          personalInfo: { ...DEFAULT_CV_DATA.personalInfo, ...parsed.personalInfo },
+          skills: { ...DEFAULT_CV_DATA.skills, ...parsed.skills }
+        };
       } catch {
         return DEFAULT_CV_DATA;
       }
@@ -184,75 +192,56 @@ export default function GeneratorPage() {
     }));
   };
 
-  const downloadPDF = async () => {
-    const el = document.querySelector(`.${styles.cvDocument}`);
-
-    if (!(el instanceof HTMLElement)) return;
-    const cvElement = el;
-
-    const originalOverflow = cvElement.style.overflow;
-    const originalMaxHeight = cvElement.style.maxHeight;
-
-    cvElement.style.overflow = "visible";
-    cvElement.style.maxHeight = "none";
-
-    const bg = document.createElement("div");
-    bg.style.position = "absolute";
-    bg.style.top = "0";
-    bg.style.left = "0";
-    bg.style.width = "100%";
-    bg.style.height = "4000px";
-    bg.style.background = "#ffffff";
-    bg.style.zIndex = "-1";
-
-    cvElement.prepend(bg);
-
-    const canvas = await html2canvas(cvElement, { scale: 2 });
-
-    bg.style.height = canvas.height + "px";
-
-    const imgData = canvas.toDataURL("image/png");
-
-    bg.remove();
-
-    cvElement.style.overflow = originalOverflow;
-    cvElement.style.maxHeight = originalMaxHeight;
-
-    const pdf = new jsPDF("p", "mm", "a4");
-    const pdfWidth = pdf.internal.pageSize.getWidth();
-    const pdfHeight = pdf.internal.pageSize.getHeight();
-
-    const ratio = pdfWidth / canvas.width;
-    const imgHeight = canvas.height * ratio;
-
-    if (imgHeight <= pdfHeight) {
-      pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, imgHeight);
-    } else {
-      let heightLeft = imgHeight;
-      let position = 0;
-
-      while (heightLeft > 0) {
-        pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight);
-        heightLeft -= pdfHeight;
-        position -= pdfHeight;
-        if (heightLeft > 0) pdf.addPage();
-      }
-    }
-
-    pdf.save(`${cvData.personalInfo.name || "CV"}.pdf`);
+  const addLink = () => {
+    setCVData(prev => ({
+      ...prev,
+      links: [...prev.links, { id: Date.now().toString(), label: "", url: "" }]
+    }));
   };
 
-  const renderTemplate = () => {
-    switch (cvData.selectedTemplate) {
-      case "Classic":
-        return <ClassicTemplate cvData={cvData} />;
-      case "Modern":
-        return <ModernTemplate cvData={cvData} />;
-      case "Minimal":
-        return <MinimalTemplate cvData={cvData} />;
-      default:
-        return <ClassicTemplate cvData={cvData} />;
-    }
+  const removeLink = (id: string) => {
+    setCVData(prev => ({ ...prev, links: prev.links.filter(l => l.id !== id) }));
+  };
+
+  const updateLink = (id: string, field: keyof ILink, value: string) => {
+    setCVData(prev => ({
+      ...prev,
+      links: prev.links.map(l => (l.id === id ? { ...l, [field]: value } : l))
+    }));
+  };
+
+  const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
+  const [pageCount, setPageCount] = useState(1);
+
+  useEffect(() => {
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      registerFonts();
+      const blob = await pdf(<ClassicDocument cvData={cvData} />).toBlob();
+      const pages = countPages(new Uint8Array(await blob.arrayBuffer()));
+      if (cancelled) return;
+      setPageCount(pages);
+      setPreviewBlob(blob);
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [cvData]);
+
+  const buildPdf = () => {
+    registerFonts();
+    return pdf(<ClassicDocument cvData={cvData} />).toBlob();
+  };
+
+  const downloadPDF = async () => {
+    const url = URL.createObjectURL(await buildPdf());
+    const link = document.createElement("a");
+    link.href = url;
+    const name = cvData.personalInfo.name.trim().replace(/\s+/g, "_");
+    link.download = name ? `${name}_CV.pdf` : "CV.pdf";
+    link.click();
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -708,6 +697,48 @@ export default function GeneratorPage() {
                   </div>
                 )}
               </section>
+
+              <section className={styles.section}>
+                <div className={styles.sectionHeader}>
+                  <h2 className={styles.sectionTitle}>Links</h2>
+                  <button className="btn btn-secondary" onClick={addLink}>
+                    <Plus size={18} />
+                    Add
+                  </button>
+                </div>
+
+                {cvData.links.map(link => (
+                  <div key={link.id} className={styles.languageCard}>
+                    <div className={styles.formGroup}>
+                      <input
+                        type="text"
+                        className={styles.input}
+                        placeholder="GitHub"
+                        value={link.label}
+                        onChange={e => updateLink(link.id, "label", e.target.value)}
+                      />
+                    </div>
+                    <div className={styles.formGroup}>
+                      <input
+                        type="url"
+                        className={styles.input}
+                        placeholder="https://github.com/username"
+                        value={link.url}
+                        onChange={e => updateLink(link.id, "url", e.target.value)}
+                      />
+                    </div>
+                    <button className={styles.deleteBtn} onClick={() => removeLink(link.id)}>
+                      <Trash2 size={18} />
+                    </button>
+                  </div>
+                ))}
+
+                {cvData.links.length === 0 && (
+                  <div className={styles.emptyState}>
+                    <p>No links added yet</p>
+                  </div>
+                )}
+              </section>
             </div>
 
             <div className={styles.previewPanel}>
@@ -717,11 +748,12 @@ export default function GeneratorPage() {
                   <span className={styles.templateBadge}>{cvData.selectedTemplate}</span>
                 </div>
 
-                <div
-                  className={`${styles.cvDocument} ${styles[cvData.selectedTemplate.toLowerCase()]}`}
-                >
-                  {renderTemplate()}
-                </div>
+                <PdfPreview blob={previewBlob} />
+                {pageCount > 1 && (
+                  <p className={styles.pageNotice}>
+                    Recruiters recommend keeping a CV to one page.
+                  </p>
+                )}
               </div>
             </div>
           </div>

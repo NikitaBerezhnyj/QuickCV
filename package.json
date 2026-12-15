@@ -9,12 +9,11 @@
     "format": "prettier --write .",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "verify": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
-    "html2canvas": "^1.4.1",
-    "jspdf": "^3.0.3",
+    "@react-pdf/renderer": "^4.9.2",
     "lucide-react": "^0.554.0",
     "next": "16.0.3",
     "react": "19.2.0",
@@ -27,6 +26,7 @@
     "baseline-browser-mapping": "^2.11.44",
     "eslint": "^9",
     "eslint-config-next": "16.0.3",
+    "pdfjs-dist": "^6.5.438",
     "prettier": "^3.6.2",
     "typescript": "^5",
     "vitest": "^5.1.2"

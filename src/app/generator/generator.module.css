@@ -303,17 +303,6 @@
   color: var(--color-primary);
 }
 
-.cvDocument {
-  background: #ffffff;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-xl);
-  max-height: calc(100vh - 120px);
-  overflow-y: auto;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #333333;
-}
-
 .cvHeader {
   display: flex;
   justify-content: space-between;
@@ -525,4 +514,10 @@
   .cvPhotoPlaceholder {
     align-self: center;
   }
+}
+
+.pageNotice {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: #92400e;
 }

@@ -1,6 +1,7 @@
 import { IExperience } from "./IExperience";
 import { IEducation } from "./IEducation";
 import { ILanguage } from "./ILanguage";
+import { ILink } from "./ILink";
 
 export interface ICVData {
   selectedTemplate: string;
@@ -19,6 +20,7 @@ export interface ICVData {
   experiences: IExperience[];
   educations: IEducation[];
   languages: ILanguage[];
+  links: ILink[];
   photo: string | null;
   showPhoto: boolean;
 }

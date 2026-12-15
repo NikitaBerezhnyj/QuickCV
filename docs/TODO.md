@@ -9,20 +9,20 @@
 
 ## feat: text-based PDF
 
-- [ ] feat: add links to CV data and the form
+- [x] feat: add links to CV data and the form
   - Do: add `links: ILink[]` (id, label, url) to `ICVData` with a new `src/types/ILink.ts`; add an add/remove list to the generator form in the style of languages; when loading from `localStorage`, merge saved data over defaults so old data without `links` works. Keep the existing form markup; the visual redesign comes later.
   - Done when: links can be added, edited, removed and survive a reload; old saved data does not crash.
   - Check: `npm run verify`
-- [ ] feat: build the CV as a text PDF with react-pdf
+- [x] feat: build the CV as a text PDF with react-pdf
   - Do: add `@react-pdf/renderer`; fonts with Latin and Cyrillic in `public/fonts` registered with `Font.register` (pick one open-licence family, e.g. Inter or Source Sans 3, regular/semibold/bold, no CDN). Create the Classic template as a `@react-pdf` component in `src/templates/` taking `ICVData` (A4, text, `Link` for links, `mailto:`/`tel:` for email and phone, optional photo, all fields from the data, empty sections omitted); normalise URLs without a scheme to `https://`. Replace download in the generator with `pdf(<Doc/>).toBlob()` and a file name from the user's name. Remove `html2canvas`, `jspdf` and the old HTML Classic/Modern/Minimal template files, and reduce the template selector to the templates that exist (Classic only for now; the redesign adds Modern and Minimal). Show the preview using the same document (a simple iframe or viewer is enough here; cleaning it up is a later task). Follow docs/adr/0001-react-pdf-single-source.md.
   - Add one vitest test file next to the template: generate a PDF buffer from sample data containing Cyrillic and a link, then assert the extractable text contains the name and the buffer contains a `/Link` (or `/URI`) annotation. Remove `--passWithNoTests` from the test script.
   - Done when: the downloaded PDF has selectable text and clickable links; Cyrillic renders; the test passes.
   - Check: `npm run verify`
-- [ ] feat: one-page notice and logical page breaks
+- [x] feat: one-page notice and logical page breaks
   - Do: determine the page count of the rendered document (from the generated PDF or react-pdf's render callback) and show a notice under the preview when it is more than 1: "Recruiters recommend keeping a CV to one page." (advice only, download still works). In the template, mark experience, education and language entries `wrap={false}` and keep section headings with their first entry (`minPresenceAhead`), so breaks are logical. Put the page-count logic where it can be unit tested and add a test with a long dataset (more than one page) and a short one (one page).
   - Done when: a short CV shows no notice; a long CV shows it and breaks between entries, never inside one.
   - Check: `npm run verify`
-- [ ] feat: clean in-app PDF preview
+- [x] feat: clean in-app PDF preview
   - Do: the preview must not look like an embedded browser PDF viewer. First try the blob URL in an iframe with `#toolbar=0&navpanes=0&scrollbar=0&view=FitH` and no border/background chrome. If that cannot be made clean and consistent, render pages with `pdfjs-dist` onto canvases (plus text and link layers if feasible, otherwise canvases only) with a debounced update while the user types. The preview updates as the form changes without flicker (keep the previous render until the next one is ready) and revokes old blob URLs.
   - Done when: the preview shows only the pages of the CV on a neutral background, updates live, and leaks no blob URLs.
   - Check: `npm run verify`
