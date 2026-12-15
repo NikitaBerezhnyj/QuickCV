@@ -7,6 +7,7 @@ import {
   experienceDates,
   getContacts,
   getLinks,
+  getCertificates,
   getProjects
 } from "../shared";
 
@@ -61,6 +62,7 @@ const styles = StyleSheet.create({
   sideItem: { color: INK, textDecoration: "none", fontSize: 9, marginBottom: 3 },
   entry: { marginBottom: 8 },
   entryTitle: { fontWeight: 700, fontSize: 10.5 },
+  certName: { fontWeight: 700, color: INK, textDecoration: "none" },
   projectName: { fontWeight: 700, fontSize: 10.5, color: INK, textDecoration: "none" },
   entrySub: { color: MUTED, fontWeight: 600, marginTop: 1 },
   entryDate: { color: MUTED, fontSize: 9, marginTop: 1 },
@@ -92,6 +94,7 @@ export const ModernDocument = ({ cvData }: { cvData: ICVData }) => {
   const contacts = getContacts(cvData);
   const links = getLinks(cvData);
   const projects = getProjects(cvData);
+  const certificates = getCertificates(cvData);
 
   return (
     <Document title={p.name ? `${p.name} CV` : "CV"} author={p.name}>
@@ -205,6 +208,28 @@ export const ModernDocument = ({ cvData }: { cvData: ICVData }) => {
                     <Text style={styles.entryTitle}>{educationTitle(e)}</Text>
                     {e.school && <Text style={styles.entrySub}>{e.school}</Text>}
                     <Text style={styles.entryDate}>{educationDates(e)}</Text>
+                  </View>
+                ))}
+              </View>
+            )}
+
+            {certificates.length > 0 && (
+              <View style={styles.section}>
+                <Text style={styles.sectionTitle} minPresenceAhead={60}>
+                  Certificates
+                </Text>
+                {certificates.map(c => (
+                  <View key={c.id} style={styles.entry} wrap={false}>
+                    <Text>
+                      {c.href ? (
+                        <Link src={c.href} style={styles.certName}>
+                          {c.name}
+                        </Link>
+                      ) : (
+                        <Text style={styles.certName}>{c.name}</Text>
+                      )}
+                      {c.meta ? <Text style={styles.entrySub}>, {c.meta}</Text> : ""}
+                    </Text>
                   </View>
                 ))}
               </View>

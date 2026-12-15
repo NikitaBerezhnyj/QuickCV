@@ -11,6 +11,7 @@ import ProjectsSection from "@/components/Generator/ProjectsSection";
 import SkillsSection from "@/components/Generator/SkillsSection";
 import ExperienceSection from "@/components/Generator/ExperienceSection";
 import EducationSection from "@/components/Generator/EducationSection";
+import CertificatesSection from "@/components/Generator/CertificatesSection";
 import LanguagesSection from "@/components/Generator/LanguagesSection";
 import Preview from "@/components/Generator/Preview";
 import styles from "@/components/Generator/Generator.module.css";
@@ -37,6 +38,7 @@ const DEFAULT_CV_DATA: ICVData = {
   languages: [],
   links: [],
   projects: [],
+  certificates: [],
   photo: null,
   showPhoto: true
 };
@@ -92,6 +94,7 @@ export default function GeneratorPage() {
               <SkillsSection {...sectionProps} />
               <ExperienceSection {...sectionProps} />
               <EducationSection {...sectionProps} />
+              <CertificatesSection {...sectionProps} />
               <LanguagesSection {...sectionProps} />
             </div>
             <Preview cvData={cvData} />

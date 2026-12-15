@@ -18,6 +18,16 @@ export const getContacts = ({ personalInfo: p }: ICVData): ContactItem[] =>
 export const getLinks = ({ links }: ICVData): ContactItem[] =>
   links.filter(l => l.url.trim()).map(l => ({ text: l.label || l.url, href: normalizeUrl(l.url) }));
 
+export const getCertificates = ({ certificates }: ICVData) =>
+  certificates
+    .filter(c => c.name.trim())
+    .map(c => ({
+      id: c.id,
+      name: c.name,
+      meta: [c.issuer, c.year].filter(Boolean).join(", "),
+      href: c.url.trim() ? normalizeUrl(c.url) : undefined
+    }));
+
 export const getProjects = ({ projects }: ICVData) =>
   projects
     .filter(p => p.name.trim())
