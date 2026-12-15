@@ -22,7 +22,7 @@
   - Do: determine the page count of the rendered document (from the generated PDF or react-pdf's render callback) and show a notice under the preview when it is more than 1: "Recruiters recommend keeping a CV to one page." (advice only, download still works). In the template, mark experience, education and language entries `wrap={false}` and keep section headings with their first entry (`minPresenceAhead`), so breaks are logical. Put the page-count logic where it can be unit tested and add a test with a long dataset (more than one page) and a short one (one page).
   - Done when: a short CV shows no notice; a long CV shows it and breaks between entries, never inside one.
   - Check: `npm run verify`
-- [ ] feat: clean in-app PDF preview
+- [x] feat: clean in-app PDF preview
   - Do: the preview must not look like an embedded browser PDF viewer. First try the blob URL in an iframe with `#toolbar=0&navpanes=0&scrollbar=0&view=FitH` and no border/background chrome. If that cannot be made clean and consistent, render pages with `pdfjs-dist` onto canvases (plus text and link layers if feasible, otherwise canvases only) with a debounced update while the user types. The preview updates as the form changes without flicker (keep the previous render until the next one is ready) and revokes old blob URLs.
   - Done when: the preview shows only the pages of the CV on a neutral background, updates live, and leaks no blob URLs.
   - Check: `npm run verify`

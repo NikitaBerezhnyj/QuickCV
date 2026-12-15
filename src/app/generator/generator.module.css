@@ -303,16 +303,6 @@
   color: var(--color-primary);
 }
 
-.cvDocument {
-  width: 100%;
-  aspect-ratio: 210 / 297;
-  max-height: calc(100vh - 120px);
-  border: 0;
-  background: #ffffff;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-xl);
-}
-
 .cvHeader {
   display: flex;
   justify-content: space-between;

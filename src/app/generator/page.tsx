@@ -7,6 +7,7 @@ import { ClassicDocument } from "@/templates/Classic/ClassicDocument";
 import { registerFonts } from "@/templates/fonts";
 import { countPages } from "@/templates/pageCount";
 import Header from "@/components/Header/Header";
+import PdfPreview from "@/components/PdfPreview/PdfPreview";
 import Footer from "@/components/Footer/Footer";
 import styles from "./generator.module.css";
 import { ICVData } from "@/types/ICVData";
@@ -209,26 +210,22 @@ export default function GeneratorPage() {
     }));
   };
 
-  const [previewUrl, setPreviewUrl] = useState("");
+  const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
   const [pageCount, setPageCount] = useState(1);
 
   useEffect(() => {
-    let url = "";
     let cancelled = false;
     const timer = setTimeout(async () => {
       registerFonts();
       const blob = await pdf(<ClassicDocument cvData={cvData} />).toBlob();
-      if (cancelled) return;
       const pages = countPages(new Uint8Array(await blob.arrayBuffer()));
       if (cancelled) return;
       setPageCount(pages);
-      url = URL.createObjectURL(blob);
-      setPreviewUrl(url);
+      setPreviewBlob(blob);
     }, 300);
     return () => {
       cancelled = true;
       clearTimeout(timer);
-      if (url) URL.revokeObjectURL(url);
     };
   }, [cvData]);
 
@@ -751,7 +748,7 @@ export default function GeneratorPage() {
                   <span className={styles.templateBadge}>{cvData.selectedTemplate}</span>
                 </div>
 
-                <iframe className={styles.cvDocument} src={previewUrl} title="CV preview" />
+                <PdfPreview blob={previewBlob} />
                 {pageCount > 1 && (
                   <p className={styles.pageNotice}>
                     Recruiters recommend keeping a CV to one page.
