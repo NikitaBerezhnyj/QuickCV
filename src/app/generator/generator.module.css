@@ -304,14 +304,13 @@
 }
 
 .cvDocument {
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  max-height: calc(100vh - 120px);
+  border: 0;
   background: #ffffff;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-xl);
-  max-height: calc(100vh - 120px);
-  overflow-y: auto;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #333333;
 }
 
 .cvHeader {

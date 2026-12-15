@@ -1,12 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import jsPDF from "jspdf";
-import html2canvas from "html2canvas";
+import { pdf } from "@react-pdf/renderer";
 import { Plus, Trash2, Download } from "lucide-react";
-import { ClassicTemplate } from "@/templates/ClassicTemplate/ClassicTemplate";
-import { ModernTemplate } from "@/templates/ModernTemplate/ModernTemplate";
-import { MinimalTemplate } from "@/templates/MinimalTemplate/MinimalTemplate";
+import { ClassicDocument } from "@/templates/Classic/ClassicDocument";
+import { registerFonts } from "@/templates/fonts";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import styles from "./generator.module.css";
@@ -16,7 +14,7 @@ import { IExperience } from "@/types/IExperience";
 import { ILanguage } from "@/types/ILanguage";
 import { ILink } from "@/types/ILink";
 
-const TEMPLATES = ["Classic", "Modern", "Minimal"];
+const TEMPLATES = ["Classic"];
 const DEGREE_LEVELS = [
   "Associate Degree",
   "Bachelor's Degree",
@@ -210,75 +208,38 @@ export default function GeneratorPage() {
     }));
   };
 
-  const downloadPDF = async () => {
-    const el = document.querySelector(`.${styles.cvDocument}`);
+  const [previewUrl, setPreviewUrl] = useState("");
 
-    if (!(el instanceof HTMLElement)) return;
-    const cvElement = el;
+  useEffect(() => {
+    let url = "";
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      registerFonts();
+      const blob = await pdf(<ClassicDocument cvData={cvData} />).toBlob();
+      if (cancelled) return;
+      url = URL.createObjectURL(blob);
+      setPreviewUrl(url);
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [cvData]);
 
-    const originalOverflow = cvElement.style.overflow;
-    const originalMaxHeight = cvElement.style.maxHeight;
-
-    cvElement.style.overflow = "visible";
-    cvElement.style.maxHeight = "none";
-
-    const bg = document.createElement("div");
-    bg.style.position = "absolute";
-    bg.style.top = "0";
-    bg.style.left = "0";
-    bg.style.width = "100%";
-    bg.style.height = "4000px";
-    bg.style.background = "#ffffff";
-    bg.style.zIndex = "-1";
-
-    cvElement.prepend(bg);
-
-    const canvas = await html2canvas(cvElement, { scale: 2 });
-
-    bg.style.height = canvas.height + "px";
-
-    const imgData = canvas.toDataURL("image/png");
-
-    bg.remove();
-
-    cvElement.style.overflow = originalOverflow;
-    cvElement.style.maxHeight = originalMaxHeight;
-
-    const pdf = new jsPDF("p", "mm", "a4");
-    const pdfWidth = pdf.internal.pageSize.getWidth();
-    const pdfHeight = pdf.internal.pageSize.getHeight();
-
-    const ratio = pdfWidth / canvas.width;
-    const imgHeight = canvas.height * ratio;
-
-    if (imgHeight <= pdfHeight) {
-      pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, imgHeight);
-    } else {
-      let heightLeft = imgHeight;
-      let position = 0;
-
-      while (heightLeft > 0) {
-        pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight);
-        heightLeft -= pdfHeight;
-        position -= pdfHeight;
-        if (heightLeft > 0) pdf.addPage();
-      }
-    }
-
-    pdf.save(`${cvData.personalInfo.name || "CV"}.pdf`);
+  const buildPdf = () => {
+    registerFonts();
+    return pdf(<ClassicDocument cvData={cvData} />).toBlob();
   };
 
-  const renderTemplate = () => {
-    switch (cvData.selectedTemplate) {
-      case "Classic":
-        return <ClassicTemplate cvData={cvData} />;
-      case "Modern":
-        return <ModernTemplate cvData={cvData} />;
-      case "Minimal":
-        return <MinimalTemplate cvData={cvData} />;
-      default:
-        return <ClassicTemplate cvData={cvData} />;
-    }
+  const downloadPDF = async () => {
+    const url = URL.createObjectURL(await buildPdf());
+    const link = document.createElement("a");
+    link.href = url;
+    const name = cvData.personalInfo.name.trim().replace(/\s+/g, "_");
+    link.download = name ? `${name}_CV.pdf` : "CV.pdf";
+    link.click();
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -785,11 +746,7 @@ export default function GeneratorPage() {
                   <span className={styles.templateBadge}>{cvData.selectedTemplate}</span>
                 </div>
 
-                <div
-                  className={`${styles.cvDocument} ${styles[cvData.selectedTemplate.toLowerCase()]}`}
-                >
-                  {renderTemplate()}
-                </div>
+                <iframe className={styles.cvDocument} src={previewUrl} title="CV preview" />
               </div>
             </div>
           </div>
