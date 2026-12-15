@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat"
+const plex = IBM_Plex_Sans({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex"
 });
 
 export const metadata: Metadata = {
   title: "QuickCV",
-  description: "Simple CV generator built with Next.js"
+  description: "Build a one-page CV in your browser and download it as a real text PDF."
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="uk">
-      <body className={montserrat.variable}>{children}</body>
+    <html lang="en">
+      <body className={plex.variable}>{children}</body>
     </html>
   );
 }
