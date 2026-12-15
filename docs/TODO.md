@@ -67,3 +67,21 @@
   - Do: in `next.config.ts` set `output: "export"`, `basePath: "/QuickCV"`, `assetPrefix` if needed, `images.unoptimized: true`; make sure fonts and assets (including `public/fonts`) resolve under the base path (use `process.env.NEXT_PUBLIC_BASE_PATH` or Next's base path helper). Add `.github/workflows/deploy.yml`: trigger on push to `main`; job `check` runs `npm ci`, lint, typecheck, test, build (Node LTS, npm cache); job `deploy` needs `check`, builds the export and publishes with `actions/configure-pages`, `actions/upload-pages-artifact` and `actions/deploy-pages` (permissions `pages: write`, `id-token: write`, `contents: read`; `github-pages` environment; concurrency group). Mention in README that Pages must be set to "GitHub Actions" source.
   - Done when: `npm run build` produces `out/` with an `index.html` and `generator/index.html`, and the workflow is valid YAML.
   - Check: `npm run verify`
+
+## fix: PDF layout bugs in Modern and Minimal
+
+- [ ] fix: Modern sidebar overlaps the header text
+  - Do: in the Modern template the grey sidebar block overlaps the name/position text in the main column. Find the cause in `src/templates/Modern/ModernDocument.tsx` (absolute positioning, fixed height or width/padding mismatch) and fix it so columns never overlap, also with long names, a photo and a long link list. Add a regression test that renders the document with a long-name dataset and uses the PDF text positions (e.g. via pdfjs `getTextContent`, or whatever the existing tests use) to assert that no main-column text starts inside the sidebar's horizontal range.
+  - Done when: sidebar and main text never overlap in the rendered PDF and the test proves it.
+  - Check: `npm run verify`
+- [ ] fix: Minimal text runs past the right page edge
+  - Do: in the Minimal template text goes beyond the right edge of the page. Find the cause in `src/templates/Minimal/MinimalDocument.tsx` (missing `flexShrink`/`minWidth: 0`/`flex: 1` on rows, fixed widths, long unbroken URLs or emails) and fix it so all text wraps inside the page margins. Add a regression test with long descriptions and long URLs/emails that asserts every text item's right edge is within page width minus the margin. Also run the same assertion on Classic and Modern.
+  - Done when: no text leaves the page margins in any of the three templates.
+  - Check: `npm run verify`
+
+## feat: reorder form entries
+
+- [ ] feat: move entries up and down in the form lists
+  - Do: the user must be able to change the order of entries without deleting them: experiences, educations, languages and links. Add "Move up" / "Move down" buttons with accessible names (e.g. "Move language 2 up") to each entry in the existing Generator section components; disable up on the first and down on the last. One small shared move helper (e.g. `moveItem(list, index, delta)`) with a unit test; no drag-and-drop library. The PDF follows the form order in all templates. Keep the design consistent with DESIGN.md (icons from lucide-react, same button style as remove).
+  - Done when: reordering works for all four lists, survives reload (localStorage) and shows in the preview and the PDF.
+  - Check: `npm run verify`
