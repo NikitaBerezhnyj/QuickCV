@@ -12,6 +12,7 @@ export default function PersonalInfoSection({ cvData, setCVData }: SectionProps)
   return (
     <Section title="Personal information">
       <div className={styles.formGrid}>
+        <PhotoPicker cvData={cvData} setCVData={setCVData} />
         <Field
           label="Full name"
           hint={info.name.trim() ? undefined : "Also used for the PDF file name."}
@@ -98,7 +99,6 @@ export default function PersonalInfoSection({ cvData, setCVData }: SectionProps)
             />
           )}
         </Field>
-        <PhotoPicker cvData={cvData} setCVData={setCVData} />
       </div>
     </Section>
   );
