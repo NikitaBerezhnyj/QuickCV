@@ -10,7 +10,6 @@
   --accent-deep: #172f6e;
   --accent-wash: #e9eef9;
   --danger: #b3261e;
-  --success: #1e6b3a;
 
   --font-body: var(--font-plex), system-ui, sans-serif;
 
@@ -18,22 +17,14 @@
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
   --fs-lg: 1.125rem;
-  --fs-xl: 1.25rem;
   --fs-2xl: 1.5rem;
-  --fs-3xl: 1.75rem;
-  --fs-4xl: 2rem;
   --fs-5xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);
-  --fs-6xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);
 
-  --fw-normal: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
-  --fw-bold: 600;
-  --fw-extrabold: 600;
 
   --lh-tight: 1.25;
   --lh-normal: 1.55;
-  --lh-relaxed: 1.55;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -43,25 +34,17 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-10: 40px;
-  --space-12: 48px;
   --space-16: 64px;
-  --space-20: 80px;
-  --space-24: 96px;
 
   --max-width: 1120px;
   --container-padding: var(--space-6);
 
   --radius-sm: 4px;
   --radius-md: 6px;
-  --radius-lg: 6px;
-  --radius-xl: 6px;
-  --radius-2xl: 6px;
-  --radius-full: 9999px;
 
   --shadow-sheet: 0 1px 2px rgba(22, 24, 29, 0.08), 0 8px 24px rgba(22, 24, 29, 0.08);
 
   --transition-fast: 120ms ease-out;
-  --transition-base: 160ms ease-out;
 
   --z-sticky: 100;
 }
