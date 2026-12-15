@@ -142,16 +142,8 @@
   font-weight: var(--fw-semibold);
 }
 
-.templates {
-  margin-top: var(--space-16);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--rule);
-  color: var(--ink-muted);
-}
-
 .closing {
-  background: var(--accent);
-  color: var(--surface);
+  border-top: 1px solid var(--rule);
 }
 
 .closingInner {
@@ -161,23 +153,102 @@
   gap: var(--space-8);
 }
 
-.closing .heading {
-  color: var(--surface);
+.templateList {
+  display: grid;
+  gap: var(--space-10) var(--space-8);
+  list-style: none;
 }
 
-.closingButton {
+.thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1 / 1.414;
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
   background: var(--surface);
-  color: var(--accent);
+  box-shadow: var(--shadow-sheet);
 }
 
-.closingButton:hover {
-  background: var(--accent-wash);
-  color: var(--accent-deep);
+.thumb i {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--rule-strong);
 }
 
-.closingButton:focus-visible {
-  outline: 2px solid var(--surface);
-  outline-offset: 3px;
+.thumb i.short {
+  width: 55%;
+}
+
+.thumb i.rule {
+  height: 1px;
+  margin: 2px 0;
+  background: var(--ink-faint);
+}
+
+.thumb i.name {
+  width: 60%;
+  height: 9px;
+  margin-bottom: 2px;
+  background: var(--ink);
+}
+
+.thumb i.head {
+  width: 30%;
+  height: 5px;
+  margin-top: var(--space-2);
+  background: var(--ink-muted);
+}
+
+.thumb i.avatar {
+  width: 28px;
+  height: 28px;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+
+.thumbHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.thumbHeader i.name {
+  margin: 0;
+}
+
+.thumbHeader i.avatar {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.thumbModern {
+  flex-direction: row;
+  gap: var(--space-3);
+  padding: 0;
+}
+
+.thumbSide,
+.thumbMain {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--space-4) var(--space-3);
+}
+
+.thumbSide {
+  flex: 0 0 34%;
+  background: var(--rule);
+}
+
+.thumbMain {
+  flex: 1;
+  padding-left: 0;
 }
 
 @media (min-width: 720px) {
@@ -185,14 +256,9 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .steps {
+  .steps,
+  .templateList {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .closingInner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
   }
 }
 

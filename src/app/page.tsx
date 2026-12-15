@@ -16,7 +16,38 @@ const steps = [
   ["Download the PDF", "Pick one of three templates and save the file."]
 ];
 
-const templates = ["Classic", "Modern", "Minimal"];
+const templates = [
+  ["Classic", "Single column in the traditional order."],
+  ["Modern", "Two columns: contacts, links and skills in a sidebar."],
+  ["Minimal", "Compact and text-led, for the most content per page."]
+];
+
+const bars = (pattern: string) =>
+  pattern.split(" ").map((kind, i) => <i key={i} className={styles[kind]} />);
+
+const SECTION = "head line line short line line short";
+const thumbs: Record<string, React.ReactNode> = {
+  Classic: <>{bars(`name short rule ${SECTION} ${SECTION} head line short`)}</>,
+  Modern: (
+    <>
+      <div className={styles.thumbSide}>
+        {bars("avatar head line short head line line short head line")}
+      </div>
+      <div className={styles.thumbMain}>
+        {bars(`name short ${SECTION} ${SECTION} head line short`)}
+      </div>
+    </>
+  ),
+  Minimal: (
+    <>
+      <div className={styles.thumbHeader}>
+        {bars("name")}
+        {bars("avatar")}
+      </div>
+      {bars(`short head line line line short head line line line short head line line`)}
+    </>
+  )
+};
 
 export default function Home() {
   return (
@@ -82,25 +113,41 @@ export default function Home() {
             <h2 id="how-title" className={styles.heading}>
               How it works
             </h2>
-            <div>
-              <ol className={styles.steps}>
-                {steps.map(([name, text], i) => (
-                  <li key={name}>
-                    <span className={styles.stepNumber}>{i + 1}</span>
-                    <h3 className={styles.factTitle}>{name}</h3>
-                    <p>{text}</p>
-                  </li>
-                ))}
-              </ol>
-              <p className={styles.templates}>Templates: {templates.join(", ")}.</p>
-            </div>
+            <ol className={styles.steps}>
+              {steps.map(([name, text], i) => (
+                <li key={name}>
+                  <span className={styles.stepNumber}>{i + 1}</span>
+                  <h3 className={styles.factTitle}>{name}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        <section className={styles.closing}>
+        <section className={styles.closing} aria-labelledby="start-title">
           <div className={`container ${styles.closingInner}`}>
-            <h2 className={styles.heading}>Start with your details</h2>
-            <Link href="/generator" className={`btn btn-lg ${styles.closingButton}`}>
+            <h2 id="start-title" className={styles.heading}>
+              Pick a template and start
+            </h2>
+            <ul className={styles.templateList}>
+              {templates.map(([name, text]) => (
+                <li key={name}>
+                  <div
+                    className={
+                      name === "Modern" ? `${styles.thumb} ${styles.thumbModern}` : styles.thumb
+                    }
+                    role="img"
+                    aria-label={`${name} template layout`}
+                  >
+                    {thumbs[name]}
+                  </div>
+                  <h3 className={styles.factTitle}>{name}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
+            <Link href="/generator" className="btn btn-primary btn-lg">
               Create a CV
             </Link>
           </div>
