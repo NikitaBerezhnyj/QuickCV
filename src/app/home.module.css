@@ -81,20 +81,25 @@
 }
 
 .section {
-  padding: var(--space-10) 0;
+  padding: var(--space-16) 0;
   border-top: 1px solid var(--rule);
+}
+
+.sectionRaised {
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
 }
 
 .heading {
   font-size: var(--fs-2xl);
   letter-spacing: -0.01em;
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-10);
 }
 
 .facts,
 .steps {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-10) var(--space-6);
   list-style: none;
 }
 
@@ -118,12 +123,12 @@
 }
 
 .templates {
-  margin-top: var(--space-6);
+  margin-top: var(--space-10);
   font-size: var(--fs-sm);
 }
 
 .closing {
-  padding: var(--space-10) 0 var(--space-16);
+  padding: var(--space-16) 0 0;
   border-top: 1px solid var(--rule);
 }
 
@@ -131,6 +136,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+}
+
+.closingInner .heading {
+  margin-bottom: var(--space-6);
 }
 
 @media (min-width: 720px) {
@@ -156,6 +165,18 @@
 @media (max-width: 480px) {
   .hero {
     padding: var(--space-10) 0;
+  }
+
+  .section {
+    padding: var(--space-10) 0;
+  }
+
+  .closing {
+    padding-top: var(--space-10);
+  }
+
+  .heading {
+    margin-bottom: var(--space-8);
   }
 
   .sheet {

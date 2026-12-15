@@ -99,7 +99,7 @@
 
 ## feat: home page section rhythm
 
-- [ ] feat: give every home page section its own space
+- [x] feat: give every home page section its own space
   - Do: on the home page only the hero has breathing room; the other blocks are glued together. Rework the vertical rhythm with `impeccable` and DESIGN.md tokens: each section gets its own generous, consistent vertical padding, a clear visual separation (surface change, rule or spacing, not decoration), aligned container widths, and a deliberate hierarchy between sections. Start the app, look at the page at 1440px and 390px wide (screenshot with a headless browser or the `run` skill) before and after, and fix what looks cramped. Keep content and behaviour.
   - Done when: every section reads as its own block with comfortable space at desktop and mobile widths.
   - Check: `npm run verify`
