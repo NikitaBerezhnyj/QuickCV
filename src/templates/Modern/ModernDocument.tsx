@@ -1,7 +1,14 @@
 import { Document, Image, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import { ICVData } from "@/types/ICVData";
 import { FONT_FAMILY } from "../fonts";
-import { educationDates, educationTitle, experienceDates, getContacts, getLinks } from "../shared";
+import {
+  educationDates,
+  educationTitle,
+  experienceDates,
+  getContacts,
+  getLinks,
+  getProjects
+} from "../shared";
 
 const INK = "#16181d";
 const MUTED = "#4b5059";
@@ -54,6 +61,7 @@ const styles = StyleSheet.create({
   sideItem: { color: INK, textDecoration: "none", fontSize: 9, marginBottom: 3 },
   entry: { marginBottom: 8 },
   entryTitle: { fontWeight: 700, fontSize: 10.5 },
+  projectName: { fontWeight: 700, fontSize: 10.5, color: INK, textDecoration: "none" },
   entrySub: { color: MUTED, fontWeight: 600, marginTop: 1 },
   entryDate: { color: MUTED, fontSize: 9, marginTop: 1 },
   text: { marginTop: 3 },
@@ -83,6 +91,7 @@ export const ModernDocument = ({ cvData }: { cvData: ICVData }) => {
   const { personalInfo: p, skills, experiences, educations, languages } = cvData;
   const contacts = getContacts(cvData);
   const links = getLinks(cvData);
+  const projects = getProjects(cvData);
 
   return (
     <Document title={p.name ? `${p.name} CV` : "CV"} author={p.name}>
@@ -161,6 +170,26 @@ export const ModernDocument = ({ cvData }: { cvData: ICVData }) => {
                     {e.company && <Text style={styles.entrySub}>{e.company}</Text>}
                     <Text style={styles.entryDate}>{experienceDates(e)}</Text>
                     {e.description && <Text style={styles.text}>{e.description}</Text>}
+                  </View>
+                ))}
+              </View>
+            )}
+
+            {projects.length > 0 && (
+              <View style={styles.section}>
+                <Text style={styles.sectionTitle} minPresenceAhead={60}>
+                  Projects
+                </Text>
+                {projects.map(pr => (
+                  <View key={pr.id} style={styles.entry} wrap={false}>
+                    {pr.href ? (
+                      <Link src={pr.href} style={styles.projectName}>
+                        {pr.name}
+                      </Link>
+                    ) : (
+                      <Text style={styles.projectName}>{pr.name}</Text>
+                    )}
+                    {pr.description && <Text style={styles.text}>{pr.description}</Text>}
                   </View>
                 ))}
               </View>

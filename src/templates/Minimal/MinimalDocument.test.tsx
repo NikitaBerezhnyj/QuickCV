@@ -40,6 +40,7 @@ const data: ICVData = {
   ],
   languages: [{ id: "l1", name: "English", level: "B2" }],
   links: [{ id: "1", label: "GitHub", url: "github.com/ivan" }],
+  projects: [],
   photo: null,
   showPhoto: false
 };
@@ -62,5 +63,26 @@ describe("MinimalDocument", () => {
     expect(annotations.map(a => a.url)).toEqual(
       expect.arrayContaining(["https://github.com/ivan", "mailto:ivan@example.com"])
     );
+  });
+});
+
+describe("MinimalDocument projects", () => {
+  it("renders a project name as selectable text with a link annotation", async () => {
+    registerFonts("public/fonts");
+    const cv: ICVData = {
+      ...data,
+      projects: [
+        { id: "p1", name: "QuickCV", description: "CV builder", url: "example.com/quickcv" }
+      ]
+    };
+    const buffer = await renderToBuffer(<MinimalDocument cvData={cv} />);
+    const page = await (await getDocument({ data: new Uint8Array(buffer) }).promise).getPage(1);
+    const text = (await page.getTextContent()).items
+      .map(item => ("str" in item ? item.str : ""))
+      .join(" ");
+
+    expect(text).toContain("QuickCV");
+    expect(text).toContain("CV builder");
+    expect((await page.getAnnotations()).map(a => a.url)).toContain("https://example.com/quickcv");
   });
 });
