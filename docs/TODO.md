@@ -36,7 +36,7 @@
   - Do: use `impeccable` and DESIGN.md: design tokens in `globals.css`, typography, focus states, header and footer, responsive down to 360px, `prefers-reduced-motion`. Update the layout font loading to cover Cyrillic if needed.
   - Done when: header, footer and base styles follow DESIGN.md at desktop and mobile widths.
   - Check: `npm run verify`
-- [ ] feat: redesign the Classic template
+- [x] feat: redesign the Classic template
   - Do: fully rework the Classic PDF template with `impeccable`: strict, single-column, ATS-friendly, great typographic hierarchy, fits one page for a typical CV. Keep the same data and the test passing.
   - Done when: a typical CV looks professional on one A4 page and text/links still extract.
   - Check: `npm run verify`

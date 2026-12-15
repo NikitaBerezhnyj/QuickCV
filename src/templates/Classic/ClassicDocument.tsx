@@ -3,33 +3,54 @@ import { ICVData } from "@/types/ICVData";
 import { FONT_FAMILY } from "../fonts";
 import { normalizeUrl } from "../normalizeUrl";
 
+const INK = "#16181d";
+const MUTED = "#4b5059";
+const ACCENT = "#1f3f8f";
+
 const styles = StyleSheet.create({
-  page: { fontFamily: FONT_FAMILY, fontSize: 10, color: "#1a1a1a", padding: 40, lineHeight: 1.4 },
-  header: { flexDirection: "row", alignItems: "center", marginBottom: 14 },
-  photo: { width: 80, height: 80, borderRadius: 40, objectFit: "cover", marginRight: 16 },
+  page: {
+    fontFamily: FONT_FAMILY,
+    fontSize: 9.5,
+    color: INK,
+    paddingTop: 42,
+    paddingBottom: 42,
+    paddingHorizontal: 46,
+    lineHeight: 1.4
+  },
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingBottom: 10,
+    borderBottomWidth: 1.5,
+    borderBottomColor: INK
+  },
+  photo: { width: 68, height: 68, borderRadius: 34, objectFit: "cover", marginRight: 16 },
   headerText: { flexGrow: 1, flexShrink: 1 },
-  name: { fontSize: 24, fontWeight: 700 },
-  position: { fontSize: 13, color: "#444444", marginTop: 2 },
-  contacts: { flexDirection: "row", flexWrap: "wrap", marginTop: 6 },
-  contact: { color: "#1a1a1a", textDecoration: "none", marginRight: 12 },
-  section: { marginTop: 12 },
+  name: { fontSize: 26, fontWeight: 700, lineHeight: 1.1, letterSpacing: -0.3 },
+  position: { fontSize: 12, fontWeight: 600, color: ACCENT, marginTop: 3 },
+  contacts: { flexDirection: "row", flexWrap: "wrap", marginTop: 7 },
+  contact: { color: MUTED, textDecoration: "none", fontSize: 9 },
+  separator: { color: "#b4b8bf", marginHorizontal: 6, fontSize: 9 },
+  section: { marginTop: 14 },
   sectionTitle: {
-    fontSize: 11,
+    fontSize: 9,
     fontWeight: 700,
     textTransform: "uppercase",
-    letterSpacing: 1,
-    borderBottomWidth: 1,
-    borderBottomColor: "#1a1a1a",
-    paddingBottom: 2,
-    marginBottom: 6
+    letterSpacing: 1.4,
+    color: ACCENT,
+    borderBottomWidth: 0.5,
+    borderBottomColor: "#b4b8bf",
+    paddingBottom: 3,
+    marginBottom: 7
   },
-  entry: { marginBottom: 7 },
-  entryHeader: { flexDirection: "row", justifyContent: "space-between" },
-  entryTitle: { fontWeight: 600, fontSize: 11 },
-  entryDate: { color: "#555555" },
-  entrySub: { color: "#444444" },
-  text: { marginTop: 2 },
-  label: { fontWeight: 600 }
+  entry: { marginBottom: 8 },
+  entryHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
+  entryTitle: { fontWeight: 700, fontSize: 10.5, flexShrink: 1 },
+  entryDate: { color: MUTED, fontSize: 9, marginLeft: 12 },
+  entrySub: { color: MUTED, fontWeight: 600, marginTop: 1 },
+  text: { marginTop: 3 },
+  label: { fontWeight: 700 },
+  skillRow: { marginBottom: 2 }
 });
 
 export const ClassicDocument = ({ cvData }: { cvData: ICVData }) => {
@@ -53,17 +74,18 @@ export const ClassicDocument = ({ cvData }: { cvData: ICVData }) => {
             {p.position && <Text style={styles.position}>{p.position}</Text>}
             {contacts.length > 0 && (
               <View style={styles.contacts}>
-                {contacts.map((c, i) =>
-                  c.href ? (
-                    <Link key={i} src={c.href} style={styles.contact}>
-                      {c.text}
-                    </Link>
-                  ) : (
-                    <Text key={i} style={styles.contact}>
-                      {c.text}
-                    </Text>
-                  )
-                )}
+                {contacts.map((c, i) => (
+                  <View key={i} style={{ flexDirection: "row" }}>
+                    {i > 0 && <Text style={styles.separator}>|</Text>}
+                    {c.href ? (
+                      <Link src={c.href} style={styles.contact}>
+                        {c.text}
+                      </Link>
+                    ) : (
+                      <Text style={styles.contact}>{c.text}</Text>
+                    )}
+                  </View>
+                ))}
               </View>
             )}
           </View>
@@ -126,13 +148,13 @@ export const ClassicDocument = ({ cvData }: { cvData: ICVData }) => {
               Skills
             </Text>
             {skills.hard && (
-              <Text>
+              <Text style={styles.skillRow}>
                 <Text style={styles.label}>Technical: </Text>
                 {skills.hard}
               </Text>
             )}
             {skills.soft && (
-              <Text style={styles.text}>
+              <Text style={styles.skillRow}>
                 <Text style={styles.label}>Soft skills: </Text>
                 {skills.soft}
               </Text>
