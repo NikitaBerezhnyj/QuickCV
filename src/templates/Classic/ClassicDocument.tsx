@@ -1,7 +1,7 @@
 import { Document, Image, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import { ICVData } from "@/types/ICVData";
 import { FONT_FAMILY } from "../fonts";
-import { normalizeUrl } from "../normalizeUrl";
+import { educationDates, educationTitle, experienceDates, getContacts, getLinks } from "../shared";
 
 const INK = "#16181d";
 const MUTED = "#4b5059";
@@ -54,15 +54,8 @@ const styles = StyleSheet.create({
 });
 
 export const ClassicDocument = ({ cvData }: { cvData: ICVData }) => {
-  const { personalInfo: p, skills, experiences, educations, languages, links } = cvData;
-  const contacts = [
-    p.email && { text: p.email, href: `mailto:${p.email}` },
-    p.phone && { text: p.phone, href: `tel:${p.phone.replace(/[^\d+]/g, "")}` },
-    p.location && { text: p.location },
-    ...links
-      .filter(l => l.url.trim())
-      .map(l => ({ text: l.label || l.url, href: normalizeUrl(l.url) }))
-  ].filter(Boolean) as { text: string; href?: string }[];
+  const { personalInfo: p, skills, experiences, educations, languages } = cvData;
+  const contacts = [...getContacts(cvData), ...getLinks(cvData)];
 
   return (
     <Document title={p.name ? `${p.name} CV` : "CV"} author={p.name}>
@@ -109,10 +102,7 @@ export const ClassicDocument = ({ cvData }: { cvData: ICVData }) => {
               <View key={e.id} style={styles.entry} wrap={false}>
                 <View style={styles.entryHeader}>
                   <Text style={styles.entryTitle}>{e.position}</Text>
-                  <Text style={styles.entryDate}>
-                    {[e.startMonth, e.startYear].filter(Boolean).join(" ")} -{" "}
-                    {e.current ? "Present" : [e.endMonth, e.endYear].filter(Boolean).join(" ")}
-                  </Text>
+                  <Text style={styles.entryDate}>{experienceDates(e)}</Text>
                 </View>
                 {e.company && <Text style={styles.entrySub}>{e.company}</Text>}
                 {e.description && <Text style={styles.text}>{e.description}</Text>}
@@ -129,12 +119,8 @@ export const ClassicDocument = ({ cvData }: { cvData: ICVData }) => {
             {educations.map(e => (
               <View key={e.id} style={styles.entry} wrap={false}>
                 <View style={styles.entryHeader}>
-                  <Text style={styles.entryTitle}>
-                    {[e.degree, e.field].filter(Boolean).join(" in ")}
-                  </Text>
-                  <Text style={styles.entryDate}>
-                    {[e.startYear, e.endYear].filter(Boolean).join(" - ")}
-                  </Text>
+                  <Text style={styles.entryTitle}>{educationTitle(e)}</Text>
+                  <Text style={styles.entryDate}>{educationDates(e)}</Text>
                 </View>
                 {e.school && <Text style={styles.entrySub}>{e.school}</Text>}
               </View>
