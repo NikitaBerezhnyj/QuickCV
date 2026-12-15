@@ -1,76 +1,76 @@
 .header {
-    position: sticky;
-    top: 0;
-    z-index: var(--z-sticky);
-    background: rgba(250, 250, 250, 0.8);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--color-border);
-    padding: var(--space-4) 0;
-    transition: all var(--transition-base);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: rgba(250, 250, 250, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-4) 0;
+  transition: all var(--transition-base);
 }
 
 @media (prefers-color-scheme: dark) {
-    .header {
-        background: rgba(10, 10, 10, 0.8);
-    }
+  .header {
+    background: rgba(10, 10, 10, 0.8);
+  }
 }
 
 .nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .logo {
-    font-size: var(--fs-xl);
-    font-weight: var(--fw-bold);
-    color: var(--color-text);
-    transition: color var(--transition-fast);
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  transition: color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .logo:hover {
-    /* opacity: 0.7; */
-    color: var(--color-primary);
+  /* opacity: 0.7; */
+  color: var(--color-primary);
 }
 
 .navLinks {
-    display: flex;
-    gap: var(--space-6);
-    align-items: center;
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
 }
 
 .navLink {
-    color: var(--color-text-secondary);
-    font-weight: var(--fw-medium);
-    font-size: var(--fs-base);
-    transition: color var(--transition-fast);
-    position: relative;
+  color: var(--color-text-secondary);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-base);
+  transition: color var(--transition-fast);
+  position: relative;
 }
 
 .navLink:hover {
-    color: var(--color-text);
+  color: var(--color-text);
 }
 
 .navLink::after {
-    content: '';
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--gradient-primary);
-    transition: width var(--transition-base);
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gradient-primary);
+  transition: width var(--transition-base);
 }
 
 .navLink:hover::after {
-    width: 100%;
+  width: 100%;
 }
 
 @media (max-width: 640px) {
-    .navLink:not(.navLink:last-child) {
-        display: none;
-    }
+  .navLink:not(.navLink:last-child) {
+    display: none;
+  }
 }

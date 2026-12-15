@@ -1,9 +1,11 @@
 # QuickCV
 
 ## Goal
+
 A fast, private CV builder for people applying for jobs. The user fills in a form and gets a real A4 PDF (selectable text, clickable links), not a screenshot. This round: finish the core generator and redesign the whole app. "Finished" = the user can build a good one-page CV in Latin or Cyrillic, see an accurate preview, download a text PDF, and the site is deployed from `main` to GitHub Pages by CI.
 
 ## Features
+
 - Form (saved to `localStorage`, restored on reload): personal info (name, position, email, phone, location, summary), links (label + URL, add/remove), hard and soft skills, work experiences (with "current"), educations, languages with level, optional photo with a show/hide toggle. Old saved data without `links` must still load.
 - Templates: Classic, Modern, Minimal. All three are fully redesigned, professional and strict, and render through the same data.
 - Preview: the exact PDF document shown on the page without the browser PDF viewer chrome (toolbar, side panel), so it feels like part of the app. If an iframe cannot be cleaned up enough, render pages with pdf.js instead.
@@ -14,11 +16,13 @@ A fast, private CV builder for people applying for jobs. The user fills in a for
 - CI/CD: on push to `main`, run lint, typecheck, test and build; if all pass, deploy the static export to GitHub Pages (repo `NikitaBerezhnyj/QuickCV`, so the site lives under `/QuickCV`).
 
 ## Out of scope
+
 - Backend, accounts, cloud sync, JSON import/export, analytics.
 - Projects, certificates and custom sections; template customisation (accent colour, font size); Letter format; UI translation (UI stays English).
 - Server-side PDF generation.
 
 ## Technical decisions
+
 - Next.js 16 (App Router), React 19, TypeScript, CSS modules. Static export (`output: "export"`, `basePath: "/QuickCV"`, unoptimized images) for GitHub Pages.
 - `@react-pdf/renderer` for the PDF and the preview, see docs/adr/0001-react-pdf-single-source.md.
 - vitest for one PDF test: it generates a PDF from sample data and asserts extractable text and link annotations, plus the page-count logic. This is the only test infrastructure wanted.
@@ -26,4 +30,5 @@ A fast, private CV builder for people applying for jobs. The user fills in a for
 - Design direction: professional, strict, useful; recruiter-friendly CVs matter more than showy UI. Made with the impeccable skill, which writes PRODUCT.md and DESIGN.md.
 
 ## Current state
+
 Works: form with localStorage, 3 HTML templates, home page, header/footer; lint and build pass. Broken: PDF is an image made with html2canvas + jsPDF (no text, no links); no links field; no tests, typecheck script or CI; UI is a first draft; README is a placeholder; `generator/page.tsx` is a 700-line single component.

@@ -2,7 +2,7 @@
 
 ## chore: tooling and checks
 
-- [ ] chore: add typecheck, vitest and a verify script
+- [x] chore: add typecheck, vitest and a verify script
   - Do: add devDependency `vitest`; scripts `typecheck` (`tsc --noEmit`), `test` (`vitest run`) and `verify` (`npm run lint && npm run typecheck && npm test && npm run build`). Add a minimal `vitest.config.ts` with the `@/` alias from tsconfig and a node environment. Add `baseline-browser-mapping` as devDependency only if the build warning is trivial to silence. Run `npm run format` once. The test script must not fail only because there are no test files yet (use `--passWithNoTests` and remove it when the PDF test lands).
   - Done when: `npm run typecheck` and `npm run lint` pass and `npm test` exits 0.
   - Check: `npm run typecheck && npm run lint && npm test`

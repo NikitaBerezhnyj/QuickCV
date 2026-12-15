@@ -3,6 +3,7 @@
 Browser-only CV builder: the user fills in a form and downloads a real text PDF (selectable text, clickable links). Next.js static export, deployed to GitHub Pages. Product details are in docs/SPEC.md, the plan in docs/TODO.md, discoveries in docs/PROGRESS.md, terms in docs/GLOSSARY.md, decisions in docs/adr/.
 
 ## Commands
+
 - Install: `npm install`
 - Run: `npm run dev`
 - Test: `npm test` (vitest, added by the first task)
@@ -12,6 +13,7 @@ Browser-only CV builder: the user fills in a form and downloads a real text PDF 
 - Format: `npm run format` (not a check; run it before committing)
 
 ## Layout
+
 - `src/app/` — pages (`/` home, `/generator`) and global styles
 - `src/components/` — shared UI (Header, Footer, ...)
 - `src/templates/` — CV templates as `@react-pdf/renderer` components
@@ -19,6 +21,7 @@ Browser-only CV builder: the user fills in a form and downloads a real text PDF 
 - `public/fonts/` — fonts embedded in the PDF (Latin + Cyrillic)
 
 ## Conventions
+
 - `main` is merged only by the user, or when the user asks. Work happens on `type/description` branches cut from `dev` and merged back into `dev`.
 - Commits: Conventional Commits, subject line only; no body, no trailers, no AI attribution.
 - No backend, no accounts, no analytics: all data stays in the browser (`localStorage`).
