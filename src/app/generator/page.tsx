@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { pdf } from "@react-pdf/renderer";
 import { Plus, Trash2, Download } from "lucide-react";
-import { ClassicDocument } from "@/templates/Classic/ClassicDocument";
+import { TEMPLATES, TEMPLATE_NAMES } from "@/templates";
 import { registerFonts } from "@/templates/fonts";
 import { countPages } from "@/templates/pageCount";
 import Header from "@/components/Header/Header";
@@ -16,7 +16,6 @@ import { IExperience } from "@/types/IExperience";
 import { ILanguage } from "@/types/ILanguage";
 import { ILink } from "@/types/ILink";
 
-const TEMPLATES = ["Classic"];
 const DEGREE_LEVELS = [
   "Associate Degree",
   "Bachelor's Degree",
@@ -43,7 +42,7 @@ const MONTHS = [
 const STORAGE_KEY = "cv_builder_data";
 
 const DEFAULT_CV_DATA: ICVData = {
-  selectedTemplate: TEMPLATES[0],
+  selectedTemplate: TEMPLATE_NAMES[0],
   personalInfo: {
     name: "",
     position: "",
@@ -210,6 +209,7 @@ export default function GeneratorPage() {
     }));
   };
 
+  const Template = TEMPLATES[cvData.selectedTemplate] ?? TEMPLATES[TEMPLATE_NAMES[0]];
   const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
   const [pageCount, setPageCount] = useState(1);
 
@@ -217,7 +217,7 @@ export default function GeneratorPage() {
     let cancelled = false;
     const timer = setTimeout(async () => {
       registerFonts();
-      const blob = await pdf(<ClassicDocument cvData={cvData} />).toBlob();
+      const blob = await pdf(<Template cvData={cvData} />).toBlob();
       const pages = countPages(new Uint8Array(await blob.arrayBuffer()));
       if (cancelled) return;
       setPageCount(pages);
@@ -231,7 +231,7 @@ export default function GeneratorPage() {
 
   const buildPdf = () => {
     registerFonts();
-    return pdf(<ClassicDocument cvData={cvData} />).toBlob();
+    return pdf(<Template cvData={cvData} />).toBlob();
   };
 
   const downloadPDF = async () => {
@@ -265,7 +265,7 @@ export default function GeneratorPage() {
               <section className={styles.section}>
                 <h2 className={styles.sectionTitle}>Template</h2>
                 <div className={styles.templateGrid}>
-                  {TEMPLATES.map(template => (
+                  {TEMPLATE_NAMES.map(template => (
                     <button
                       key={template}
                       className={`${styles.templateCard} ${

@@ -40,7 +40,7 @@
   - Do: fully rework the Classic PDF template with `impeccable`: strict, single-column, ATS-friendly, great typographic hierarchy, fits one page for a typical CV. Keep the same data and the test passing.
   - Done when: a typical CV looks professional on one A4 page and text/links still extract.
   - Check: `npm run verify`
-- [ ] feat: add the Modern template
+- [x] feat: add the Modern template
   - Do: a new `@react-pdf` template: two-column layout with a sidebar (contacts, links, skills, languages, photo) and a main column (summary, experience, education). Professional and restrained, not colourful. Register it in the selector, share section components with Classic where it removes real duplication.
   - Done when: selectable from the generator, renders on one page for a typical CV, tests pass.
   - Check: `npm run verify`
