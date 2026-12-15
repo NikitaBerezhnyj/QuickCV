@@ -19,8 +19,23 @@ const styles = StyleSheet.create({
     backgroundColor: SIDEBAR_BG
   },
   body: { flexDirection: "row", flexGrow: 1 },
-  sidebar: { width: 186, paddingTop: 42, paddingBottom: 42, paddingHorizontal: 22 },
-  main: { flexGrow: 1, flexShrink: 1, paddingTop: 42, paddingBottom: 42, paddingHorizontal: 30 },
+  sidebar: {
+    width: 186,
+    flexShrink: 0,
+    flexGrow: 0,
+    paddingTop: 42,
+    paddingBottom: 42,
+    paddingHorizontal: 22
+  },
+  main: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 0,
+    minWidth: 0,
+    paddingTop: 42,
+    paddingBottom: 42,
+    paddingHorizontal: 30
+  },
   photo: { width: 90, height: 90, borderRadius: 45, objectFit: "cover", marginBottom: 16 },
   name: { fontSize: 25, fontWeight: 700, lineHeight: 1.1, letterSpacing: -0.3 },
   position: { fontSize: 12, fontWeight: 600, color: ACCENT, marginTop: 4 },
