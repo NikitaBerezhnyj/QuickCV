@@ -13,8 +13,8 @@ const features = [
     "Email, phone and your LinkedIn, GitHub or portfolio links are clickable in the file."
   ],
   [
-    "Latin and Cyrillic",
-    "Fonts are embedded in the PDF, so English, Ukrainian and other Cyrillic text prints correctly on any device."
+    "One-page reminder",
+    "The preview is the file you download. If the CV runs past one page, you get a reminder."
   ],
   [
     "Private and free",
@@ -54,12 +54,8 @@ const faq = [
     "The PDF contains real text, so tools that extract text can read it. No builder can promise how every applicant tracking system behaves, so use standard section names and, if unsure, the single-column Classic template."
   ],
   [
-    "Can I write my CV in Ukrainian?",
-    "Yes. Latin and Cyrillic are both supported and the fonts are embedded in the PDF. The site interface itself is in English."
-  ],
-  [
     "How long should a CV be?",
-    "Recruiters commonly recommend one page, so QuickCV shows a reminder when your CV runs longer. It is advice only; you can still download the PDF."
+    "Recruiters commonly recommend one page, so QuickCV reminds you when yours runs longer. You can still download it."
   ],
   [
     "Can I edit my CV later?",
@@ -154,10 +150,9 @@ export default function Home() {
                 A CV PDF made of real text
               </h2>
               <p>
-                Many online CV builders export a screenshot of the page. The file looks right, but
-                you cannot select the text, search it or click a link, and automated screening tools
-                may not be able to read it. QuickCV builds the PDF from text, so it stays an
-                ordinary document.
+                Many online CV builders save a picture of the page as the PDF. It looks fine, but
+                you cannot select the text, search it or click a link, and screening software may
+                not be able to read it. QuickCV puts real text in the file.
               </p>
             </div>
             <ul className={styles.facts}>
@@ -243,7 +238,7 @@ export default function Home() {
         <section className={styles.closing} aria-labelledby="cta-title">
           <div className={`container ${styles.closingInner}`}>
             <h2 id="cta-title" className={styles.heading}>
-              Your CV is a few minutes away
+              Make your CV in a few minutes
             </h2>
             <Link href="/generator" className="btn btn-primary btn-lg">
               Create a CV

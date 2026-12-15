@@ -11,7 +11,7 @@ const plex = IBM_Plex_Sans({
 const SITE_URL = "https://nikitaberezhnyj.github.io";
 const title = "QuickCV: free CV builder with real text PDF export";
 const description =
-  "Build a one-page CV in your browser and download it as a real text PDF with selectable text and clickable links. Free, no sign-up, Latin and Cyrillic.";
+  "Build a one-page CV in your browser and download it as a real text PDF with selectable text and clickable links. Free, no sign-up.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
