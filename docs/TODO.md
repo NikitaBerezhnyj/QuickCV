@@ -56,7 +56,7 @@
   - Do: use `impeccable`. Clear value proposition (real text PDF, private, free, no sign-up), a short how-it-works, template previews or a sample, one primary call to action to `/generator`. Professional tone, no filler claims. Update metadata (title, description, `lang`).
   - Done when: the home page follows DESIGN.md and is responsive.
   - Check: `npm run verify`
-- [ ] chore: final design polish and README
+- [x] chore: final design polish and README
   - Do: run the `impeccable` audit/polish on all pages, fix contrast, focus, spacing and responsive problems; remove dead CSS and unused files (`public/*.svg` from create-next-app, unused dependencies such as `lucide-react` icons not used); write a real `README.md` (what it is, features, stack, getting started, scripts, deployment, links to the community files) and run `npm run format`.
   - Done when: README is complete and no placeholder content remains.
   - Check: `npm run verify`
