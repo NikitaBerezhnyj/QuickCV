@@ -225,10 +225,17 @@
   border-bottom: 1px solid var(--rule);
 }
 
-.row > button {
+.row > .entryActions {
   margin-top: 26px;
 }
 
+.entryActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1, 4px);
+}
+
+.iconBtn,
 .removeBtn {
   display: inline-flex;
   align-items: center;
@@ -240,7 +247,7 @@
   font-family: inherit;
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
-  color: var(--danger);
+  color: var(--ink);
   background: none;
   border: none;
   border-radius: var(--radius-md);
@@ -248,8 +255,21 @@
   transition: background-color var(--transition-fast);
 }
 
+.removeBtn {
+  color: var(--danger);
+}
+
 .removeBtn:hover {
   background: #fbeceb;
+}
+
+.iconBtn:hover:not(:disabled) {
+  background: var(--rule);
+}
+
+.iconBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .emptyState {

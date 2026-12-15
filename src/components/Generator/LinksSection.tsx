@@ -1,7 +1,8 @@
 import { ILink } from "@/types/ILink";
 import { isUrl } from "./validation";
-import { EmptyState, Field, RemoveButton, Section } from "./Section";
+import { EmptyState, Field, EntryActions, Section } from "./Section";
 import { SectionProps } from "./types";
+import { moveItem } from "@/lib/moveItem";
 import styles from "./Generator.module.css";
 
 export default function LinksSection({ cvData, setCVData }: SectionProps) {
@@ -12,6 +13,8 @@ export default function LinksSection({ cvData, setCVData }: SectionProps) {
     }));
   const remove = (id: string) =>
     setCVData(prev => ({ ...prev, links: prev.links.filter(l => l.id !== id) }));
+  const move = (index: number, delta: number) =>
+    setCVData(prev => ({ ...prev, links: moveItem(prev.links, index, delta) }));
   const update = (id: string, field: keyof ILink, value: string) =>
     setCVData(prev => ({
       ...prev,
@@ -55,7 +58,13 @@ export default function LinksSection({ cvData, setCVData }: SectionProps) {
               />
             )}
           </Field>
-          <RemoveButton label={`Remove link ${i + 1}`} onClick={() => remove(link.id)} />
+          <EntryActions
+            noun="link"
+            index={i}
+            count={cvData.links.length}
+            onMove={d => move(i, d)}
+            onRemove={() => remove(link.id)}
+          />
         </div>
       ))}
       {cvData.links.length === 0 && (

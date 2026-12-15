@@ -1,6 +1,7 @@
 import { ILanguage } from "@/types/ILanguage";
-import { EmptyState, Field, RemoveButton, Section } from "./Section";
+import { EmptyState, Field, EntryActions, Section } from "./Section";
 import { SectionProps } from "./types";
+import { moveItem } from "@/lib/moveItem";
 import styles from "./Generator.module.css";
 
 const LANGUAGE_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2", "Native"];
@@ -16,6 +17,8 @@ export default function LanguagesSection({ cvData, setCVData }: SectionProps) {
     }));
   const remove = (id: string) =>
     setCVData(prev => ({ ...prev, languages: prev.languages.filter(l => l.id !== id) }));
+  const move = (index: number, delta: number) =>
+    setCVData(prev => ({ ...prev, languages: moveItem(prev.languages, index, delta) }));
   const update = (id: string, field: keyof ILanguage, value: string) =>
     setCVData(prev => ({
       ...prev,
@@ -52,7 +55,13 @@ export default function LanguagesSection({ cvData, setCVData }: SectionProps) {
               </select>
             )}
           </Field>
-          <RemoveButton label={`Remove language ${i + 1}`} onClick={() => remove(lang.id)} />
+          <EntryActions
+            noun="language"
+            index={i}
+            count={cvData.languages.length}
+            onMove={d => move(i, d)}
+            onRemove={() => remove(lang.id)}
+          />
         </div>
       ))}
       {cvData.languages.length === 0 && (
