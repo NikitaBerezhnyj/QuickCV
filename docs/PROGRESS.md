@@ -13,3 +13,4 @@ Facts for later sessions that the code does not show.
 - Home page is redesigned; the legacy `--color-*`/`--gradient-*`/old shadow aliases are removed from `globals.css`. The hero shows an HTML mock sheet, not the real templates (no thumbnails exist yet). `.impeccable/design.json` is still not written.
 - Final polish: next.config.ts has no static export/basePath and no .github/workflows exist yet; README's Deployment section describes the intended setup.
 - Static export is on (`trailingSlash: true` so `out/generator/index.html` exists); next.config.ts sets `NEXT_PUBLIC_BASE_PATH=/QuickCV`, so `npm run dev` also serves under `/QuickCV`. Deploy workflow is `.github/workflows/deploy.yml`; the repo's Pages source must be set to "GitHub Actions" by the user.
+- Modern sidebar overlap: react-pdf flex items shrink by default, so a long unbreakable name shrank the 186pt sidebar under the grey `sidebarBg`; sidebar now has `flexShrink: 0`, main `minWidth: 0`.
